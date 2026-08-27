@@ -1,469 +1,1218 @@
 <!DOCTYPE html>
-<html lang="es-CO">
-<head>
+<html lang="es-CO"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ficha de producto · Vitrina</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRUDO — Camisetas estampadas</title>
+<meta name="description" content="Camisetas estampadas en tiraje corto. Envíos a todo el país, pago contra entrega.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;family=Space+Grotesk:wght@400;500;700&amp;family=Space+Mono&amp;display=swap" rel="stylesheet">
 <style>
-:root{--bg:#1E1C1A;--panel:#282521;--linea:#3D3833;--txt:#EDE7DF;--gris:#9E9287;--acento:#C08A4A;--ok:#8FA86A;--mal:#C97B70}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:14.5px/1.55 system-ui,sans-serif;height:100vh;display:flex;flex-direction:column}
-header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--linea);flex-wrap:wrap}
-header h1{font-size:15px;margin:0;font-weight:600}
-header .sub{font-size:12px;color:var(--gris)}
-header .sp{flex:1}
-.btn{background:#37322C;color:var(--txt);border:1px solid var(--linea);border-radius:8px;padding:8px 13px;cursor:pointer;font:inherit}
-.btn:hover{background:#443E36}
-.btn.p{background:var(--acento);color:#231A10;border-color:var(--acento);font-weight:600}
-.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
-main{flex:1;display:grid;grid-template-columns:210px 1fr;min-height:0}
-.nav{overflow:auto;padding:12px;border-right:1px solid var(--linea)}
-.nav div{padding:10px 12px;border-radius:8px;margin-bottom:3px;cursor:pointer;font-size:14px;display:flex;gap:8px;align-items:center}
-.nav div:hover{background:#302B26}
-.nav div.act{background:#3B342C;color:#fff}
-.nav .pt{width:8px;height:8px;border-radius:50%;background:#4A443C;flex:none}
-.nav div.listo .pt{background:var(--ok)}
-.hoja{overflow:auto;padding:18px 22px}
-.hoja h2{font-size:19px;margin:0 0 4px}
-.guia{color:var(--gris);font-size:13.5px;margin:0 0 18px;max-width:64ch}
-.zona{max-width:760px}
-.campo{margin-bottom:14px}
-.campo label{display:block;font-size:12.5px;color:var(--gris);margin-bottom:4px}
-input[type=text],textarea,select{width:100%;background:#181613;color:var(--txt);border:1px solid var(--linea);border-radius:8px;padding:9px 11px;font:inherit}
-textarea{min-height:76px;resize:vertical}
-.ayuda{font-size:12px;color:#7C7268;margin-top:4px}
-.dos{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-@media(max-width:760px){.dos{grid-template-columns:1fr}main{grid-template-columns:1fr;grid-template-rows:auto 1fr}.nav{border-right:0;border-bottom:1px solid var(--linea);max-height:28vh}}
-.item{border:1px solid var(--linea);border-radius:10px;padding:13px;margin-bottom:11px;background:#242118}
-.item .cab{display:flex;align-items:center;gap:8px;margin-bottom:9px}
-.item .cab b{flex:1;font-size:12.5px;color:var(--gris);font-weight:600}
-.mini{background:none;border:none;color:var(--gris);cursor:pointer;padding:3px 5px;font-size:15px;line-height:1}
-.mini:hover{color:#fff}
-.med{display:flex;align-items:center;gap:10px}
-.med img{width:92px;height:64px;object-fit:cover;border-radius:6px;background:#3D3833;flex:none}
-.med video{width:120px;border-radius:6px;background:#000;flex:none}
-.para{background:#242118;border-left:2px solid var(--acento);padding:10px 13px;border-radius:0 8px 8px 0;font-size:13px;color:#C7B8A6;margin-bottom:16px;max-width:760px}
-.peso{font-size:12.5px;color:var(--gris);white-space:nowrap}
-.peso.alto{color:var(--mal);font-weight:600}
-.rev{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--linea)}
-.rev:last-child{border-bottom:0}
-.rev .pt{width:9px;height:9px;border-radius:50%;flex:none;margin-top:7px}
-.rev.si .pt{background:var(--ok)} .rev.no .pt{background:var(--mal)}
-.rev b{display:block;font-size:14px} .rev span{color:var(--gris);font-size:12.5px}
-.paso{background:#242118;border-radius:10px;padding:14px 16px;margin-bottom:10px;max-width:760px}
-.paso b{display:block;margin-bottom:3px}
-.paso p{margin:0;font-size:13.5px;color:var(--gris)}
+:root{
+  --papel:#EDE6D9;
+  --tinta:#2E2A24;
+  --rojo:#B0533C;
+  --azul:#4A628F;
+  --humo:#6B6455;
+  --borde:#C6BCA7;
+  --max:820px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--papel);color:var(--tinta);font-family:'Space Grotesk',system-ui,sans-serif;font-size:16.5px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:76px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:'Syne',sans-serif;font-weight:800;line-height:1.02;text-transform:uppercase;letter-spacing:-.01em}
+a{color:inherit}
+.mono{font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--humo)}
+.seccion{padding:32px 0}
+.seccion h2{font-size:25px;margin:6px 0 16px}
+
+/* cabezote */
+.top{padding:26px 0 24px}
+.marca{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.top h1{font-size:clamp(40px,13vw,74px);line-height:.88}
+.top h1 span{color:var(--rojo)}
+.reg{width:34px;height:34px;flex:none;position:relative}
+.reg::before,.reg::after{content:"";position:absolute;background:var(--borde)}
+.reg::before{left:16px;top:0;width:1.5px;height:34px}
+.reg::after{top:16px;left:0;height:1.5px;width:34px}
+.lema{margin-top:12px;max-width:34ch;font-size:16px}
+.datos{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chip{background:#E3D9C6;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:500}
+.chip.lleno{background:#D3C6AC;color:#4A4335}
+.chip.rojo{background:#E2C6BB;color:#7A3B29}
+
+/* redes */
+.redes{display:grid;gap:8px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:560px){.redes{grid-template-columns:repeat(5,1fr)}}
+.red{display:block;text-decoration:none;background:#E3D9C6;border-radius:14px;padding:13px 15px;transition:background .15s ease}
+.red:hover{background:#D8CBB2}
+.red b{display:block;font-family:'Syne',sans-serif;font-size:15px;text-transform:uppercase}
+.red small{font-family:'Space Mono',monospace;font-size:11px;opacity:.7}
+
+/* videos */
+.feed{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:620px){.feed{grid-template-columns:repeat(4,1fr)}}
+.clip{aspect-ratio:9/16;background:#D6C9B0;border-radius:13px;display:grid;place-items:center;text-align:center;font-family:'Space Mono',monospace;font-size:10.5px;color:#5B5342;padding:8px;letter-spacing:.06em}
+
+/* catálogo */
+.grid{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+.item{background:#F6F0E4;border-radius:16px;overflow:hidden}
+.item .img{aspect-ratio:1/1;background:#D6C9B0;display:grid;place-items:center;font-family:'Space Mono',monospace;font-size:10px;color:#5B5342;text-align:center;padding:8px}
+.item .cuerpo{padding:12px}
+.item h3{font-size:15px;margin-bottom:3px}
+.item .val{font-family:'Space Mono',monospace;font-size:14px;margin-bottom:4px}
+.tallas{font-family:'Space Mono',monospace;font-size:10.5px;color:var(--humo);margin-bottom:10px}
+.pedir{display:block;text-align:center;text-decoration:none;background:var(--rojo);color:#FBF6EC;border-radius:11px;padding:11px;font-weight:700;font-size:13.5px;font-family:'Syne',sans-serif;text-transform:uppercase}
+.agotado{background:#D8CDB8;color:#6B6455;cursor:default}
+
+/* confianza */
+.confia{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:600px){.confia{grid-template-columns:1fr 1fr}}
+.caja{background:#F6F0E4;border-radius:16px;padding:18px}
+.tiendas{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(min-width:600px){.tiendas{grid-template-columns:repeat(4,1fr)}}
+.tienda{display:block;text-decoration:none;background:#E3D9C6;border-radius:14px;padding:14px 15px}
+.tienda:hover{background:#D8CBB2}
+.tienda b{display:block;font-family:'Syne',sans-serif;font-size:14.5px;text-transform:uppercase}
+.tienda small{font-family:'Space Mono',monospace;font-size:10.5px;color:#6B6455}
+.faq{background:#F6F0E4;border-radius:16px;padding:6px 18px}
+.faq details{border-top:1px solid var(--borde);padding:12px 0}
+.faq details:first-child{border-top:0}
+.faq summary{cursor:pointer;font-weight:700;font-size:15.5px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--rojo);font-weight:700}
+.faq details[open] summary::after{content:"–"}
+.faq p{font-size:14.5px;color:#5B5342;margin-top:8px}
+.caja h3{font-size:14px;margin-bottom:8px}
+.caja p,.caja li{font-size:14.5px}
+.caja ul{list-style:none}
+.caja li{padding:6px 0 6px 18px;position:relative}
+.caja li::before{content:"→";position:absolute;left:0;color:var(--rojo)}
+.cifra{font-family:'Syne',sans-serif;font-size:34px;font-weight:800;line-height:1;display:block;margin-bottom:2px}
+
+/* estrellas */
+.primera{background:#CBD5E4;color:#2F3E58;border-radius:18px;padding:26px 20px;text-align:center;margin-top:16px}
+.primera h3{font-size:21px;margin-bottom:8px}
+.primera p{font-size:14.5px;color:#4E5E78;margin-bottom:16px;max-width:38ch;margin-left:auto;margin-right:auto}
+.primera a{display:inline-block;background:var(--azul);color:#F6F2E8;text-decoration:none;border-radius:11px;padding:12px 20px;font-weight:700;font-family:'Syne',sans-serif;text-transform:uppercase;font-size:14px}
+.muro{display:grid;gap:8px;grid-template-columns:repeat(3,1fr);margin-top:12px}
+.captura{aspect-ratio:3/4;background:#D6C9B0;border-radius:12px;display:grid;place-items:center;font-family:'Space Mono',monospace;font-size:9.5px;color:#5B5342;text-align:center;padding:6px}
+
+/* pie */
+.pie{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:24px 0 34px;font-size:13px;color:var(--humo)}
+.qr{width:96px;height:96px;border-radius:14px;display:grid;place-items:center;font-family:'Space Mono',monospace;font-size:9.5px;color:#5B5342;text-align:center;padding:8px;background:#E3D9C6}
+
+/* barra fija */
+.fija{position:fixed;left:0;right:0;bottom:0;background:#F6F0E4;border-top:1px solid var(--borde);padding:10px 18px;z-index:30}
+.fija a{display:block;max-width:var(--max);margin:0 auto;text-align:center;text-decoration:none;background:var(--rojo);color:#FBF6EC;border-radius:12px;padding:13px;font-family:'Syne',sans-serif;font-weight:800;text-transform:uppercase;font-size:15px}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-</head>
-<body>
+<style id="v-css">
+.v-barra{position:sticky;top:0;z-index:900;background:#241F1B;color:#F1EBE3;padding:9px 16px;
+display:flex;gap:9px;align-items:center;flex-wrap:wrap;font:14px system-ui,sans-serif}
+.v-barra b{font-size:14px}
+.v-barra .sp{flex:1}
+.v-barra .peso{font-size:12px;opacity:.7;font-variant-numeric:tabular-nums}
+.v-bt{background:#403931;color:#F1EBE3;border:0;border-radius:8px;padding:8px 13px;font:inherit;font-size:13.5px;cursor:pointer}
+.v-bt:hover{background:#4E463C}
+.v-bt.p{background:#B0533C;font-weight:600}
+.v-aviso{background:#241F1B;color:#E8E0D6;padding:14px 18px;font:14px/1.5 system-ui,sans-serif}
+.v-aviso b{color:#fff}
+.v-ed{background:rgba(176,83,60,.09);border:0;border-bottom:1.5px dashed #B0533C;font:inherit;
+color:inherit;width:100%;padding:3px 6px;border-radius:5px 5px 0 0;font-family:inherit;display:block}
+.v-ed:focus{background:#fff;outline:2px solid #4A628F;outline-offset:1px}
+textarea.v-ed{resize:vertical;min-height:56px;line-height:1.5}
+.v-ed::placeholder{color:#9C9481;font-style:italic;opacity:.85}
+.v-chico{font-size:12px;margin-top:4px}
+.v-slot{position:relative;overflow:hidden;cursor:pointer;min-height:64px;
+display:grid;place-items:center;background:rgba(0,0,0,.06)}
+.v-slot .v-file{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;z-index:2}
+.v-slot .v-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.v-slot.lleno .v-img{display:block}
+.v-slot.lleno .v-lbl{display:none}
+.v-lbl{font:10.5px/1.5 monospace;opacity:.75;padding:8px;text-align:center;pointer-events:none}
+.v-estado{display:flex;gap:3px;margin:5px 0 6px}
+.v-estado button{flex:1;background:rgba(0,0,0,.07);border:1px solid rgba(0,0,0,.14);border-radius:7px;
+padding:4px 3px;font:9px/1.25 monospace;text-transform:uppercase;cursor:pointer;color:inherit;opacity:.7;min-width:0}
+.v-estado button[aria-pressed="true"]{background:#B0533C;color:#FBF6EC;border-color:#B0533C;opacity:1}
+[data-vk].apagado{opacity:.45}
+[data-vk].apagado .v-cuerpo{display:none}
+.v-extra{border:1.5px dashed rgba(0,0,0,.2);border-radius:14px;padding:16px;margin-bottom:12px}
+.v-extra .v-fotos{display:grid;gap:8px;grid-template-columns:repeat(3,1fr);margin-top:10px}
+.v-extra .v-fotos .v-slot{aspect-ratio:4/3;border-radius:10px}
+.v-mas{width:100%;background:rgba(0,0,0,.05);border:1.5px dashed rgba(0,0,0,.2);border-radius:12px;
+padding:12px;font:inherit;font-size:14px;cursor:pointer;color:inherit;opacity:.75}
+.v-mas:hover{opacity:1}
+.v-est-ficha{margin:8px 0 4px}
+.v-agotado .v-slot,.v-agotado .v-img{filter:grayscale(1);opacity:.62}
+.v-clip-cuerpo{padding:10px;display:flex;flex-direction:column;gap:6px;justify-content:center;height:100%}
+.v-clip-cuerpo b{font:11px monospace;opacity:.7;text-transform:uppercase;letter-spacing:.05em}
+.v-tabs{margin:0 0 14px}
+.v-tabs-fila{display:flex;gap:6px;flex-wrap:wrap}
+.v-tab{background:rgba(0,0,0,.07);border:1px solid rgba(0,0,0,.16);border-radius:999px;
+padding:8px 16px;font:inherit;font-size:14px;cursor:pointer;color:inherit;opacity:.65}
+.v-tab[aria-pressed="true"]{background:#B0533C;color:#FBF6EC;border-color:#B0533C;opacity:1;font-weight:600}
+.v-tab-mas{border-style:dashed;opacity:.8}
+.v-tab-nombre{margin-top:9px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.v-tab-pista{font:10.5px monospace;opacity:.6;text-transform:uppercase;letter-spacing:.06em;flex-basis:100%}
+.v-tab-nombre input{flex:1;min-width:200px;background:rgba(176,83,60,.09);border:0;
+border-bottom:1.5px dashed #B0533C;font:inherit;color:inherit;padding:5px 8px;border-radius:5px 5px 0 0}
+.v-tab-quitar{background:none;border:0;color:inherit;opacity:.55;cursor:pointer;font:inherit;font-size:12.5px;text-decoration:underline}
+.v-tab-quitar:hover{opacity:1;color:#B0533C}
+.v-quitar{position:absolute;top:6px;right:6px;z-index:5;background:#241F1B;color:#F1EBE3;border:0;
+border-radius:7px;width:26px;height:26px;cursor:pointer;font-size:13px;line-height:1;opacity:.8}
+.v-quitar:hover{opacity:1;background:#B0533C}
+.v-fin{background:#241F1B;color:#E8E0D6;padding:26px 20px;font:14.5px/1.55 system-ui,sans-serif}
+.v-fin h3{font-size:18px;margin:0 0 10px;color:#fff}
+.v-fin ol{margin:12px 0 0 18px} .v-fin li{margin-bottom:6px}
+.v-fin textarea{width:100%;background:#171310;color:#E8E0D6;border:1px solid #3A3530;border-radius:8px;padding:10px;font:inherit}
+</style><style id="v-css">
+.v-barra{position:sticky;top:0;z-index:900;background:#241F1B;color:#F1EBE3;padding:9px 16px;
+display:flex;gap:9px;align-items:center;flex-wrap:wrap;font:14px system-ui,sans-serif}
+.v-barra b{font-size:14px}
+.v-barra .sp{flex:1}
+.v-barra .peso{font-size:12px;opacity:.7;font-variant-numeric:tabular-nums}
+.v-bt{background:#403931;color:#F1EBE3;border:0;border-radius:8px;padding:8px 13px;font:inherit;font-size:13.5px;cursor:pointer}
+.v-bt:hover{background:#4E463C}
+.v-bt.p{background:#B0533C;font-weight:600}
+.v-aviso{background:#241F1B;color:#E8E0D6;padding:14px 18px;font:14px/1.5 system-ui,sans-serif}
+.v-aviso b{color:#fff}
+.v-ed{background:rgba(176,83,60,.09);border:0;border-bottom:1.5px dashed #B0533C;font:inherit;
+color:inherit;width:100%;padding:3px 6px;border-radius:5px 5px 0 0;font-family:inherit;display:block}
+.v-ed:focus{background:#fff;outline:2px solid #4A628F;outline-offset:1px}
+textarea.v-ed{resize:vertical;min-height:56px;line-height:1.5}
+.v-ed::placeholder{color:#9C9481;font-style:italic;opacity:.85}
+.v-chico{font-size:12px;margin-top:4px}
+.v-slot{position:relative;overflow:hidden;cursor:pointer;min-height:64px;
+display:grid;place-items:center;background:rgba(0,0,0,.06)}
+.v-slot .v-file{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;z-index:2}
+.v-slot .v-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.v-slot.lleno .v-img{display:block}
+.v-slot.lleno .v-lbl{display:none}
+.v-lbl{font:10.5px/1.5 monospace;opacity:.75;padding:8px;text-align:center;pointer-events:none}
+.v-estado{display:flex;gap:3px;margin:5px 0 6px}
+.v-estado button{flex:1;background:rgba(0,0,0,.07);border:1px solid rgba(0,0,0,.14);border-radius:7px;
+padding:4px 3px;font:9px/1.25 monospace;text-transform:uppercase;cursor:pointer;color:inherit;opacity:.7;min-width:0}
+.v-estado button[aria-pressed="true"]{background:#B0533C;color:#FBF6EC;border-color:#B0533C;opacity:1}
+[data-vk].apagado{opacity:.45}
+[data-vk].apagado .v-cuerpo{display:none}
+.v-extra{border:1.5px dashed rgba(0,0,0,.2);border-radius:14px;padding:16px;margin-bottom:12px}
+.v-extra .v-fotos{display:grid;gap:8px;grid-template-columns:repeat(3,1fr);margin-top:10px}
+.v-extra .v-fotos .v-slot{aspect-ratio:4/3;border-radius:10px}
+.v-mas{width:100%;background:rgba(0,0,0,.05);border:1.5px dashed rgba(0,0,0,.2);border-radius:12px;
+padding:12px;font:inherit;font-size:14px;cursor:pointer;color:inherit;opacity:.75}
+.v-mas:hover{opacity:1}
+.v-est-ficha{margin:8px 0 4px}
+.v-agotado .v-slot,.v-agotado .v-img{filter:grayscale(1);opacity:.62}
+.v-clip-cuerpo{padding:10px;display:flex;flex-direction:column;gap:6px;justify-content:center;height:100%}
+.v-clip-cuerpo b{font:11px monospace;opacity:.7;text-transform:uppercase;letter-spacing:.05em}
+.v-tabs{margin:0 0 14px}
+.v-tabs-fila{display:flex;gap:6px;flex-wrap:wrap}
+.v-tab{background:rgba(0,0,0,.07);border:1px solid rgba(0,0,0,.16);border-radius:999px;
+padding:8px 16px;font:inherit;font-size:14px;cursor:pointer;color:inherit;opacity:.65}
+.v-tab[aria-pressed="true"]{background:#B0533C;color:#FBF6EC;border-color:#B0533C;opacity:1;font-weight:600}
+.v-tab-mas{border-style:dashed;opacity:.8}
+.v-tab-nombre{margin-top:9px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.v-tab-pista{font:10.5px monospace;opacity:.6;text-transform:uppercase;letter-spacing:.06em;flex-basis:100%}
+.v-tab-nombre input{flex:1;min-width:200px;background:rgba(176,83,60,.09);border:0;
+border-bottom:1.5px dashed #B0533C;font:inherit;color:inherit;padding:5px 8px;border-radius:5px 5px 0 0}
+.v-tab-quitar{background:none;border:0;color:inherit;opacity:.55;cursor:pointer;font:inherit;font-size:12.5px;text-decoration:underline}
+.v-tab-quitar:hover{opacity:1;color:#B0533C}
+.v-quitar{position:absolute;top:6px;right:6px;z-index:5;background:#241F1B;color:#F1EBE3;border:0;
+border-radius:7px;width:26px;height:26px;cursor:pointer;font-size:13px;line-height:1;opacity:.8}
+.v-quitar:hover{opacity:1;background:#B0533C}
+.v-fin{background:#241F1B;color:#E8E0D6;padding:26px 20px;font:14.5px/1.55 system-ui,sans-serif}
+.v-fin h3{font-size:18px;margin:0 0 10px;color:#fff}
+.v-fin ol{margin:12px 0 0 18px} .v-fin li{margin-bottom:6px}
+.v-fin textarea{width:100%;background:#171310;color:#E8E0D6;border:1px solid #3A3530;border-radius:8px;padding:10px;font:inherit}
+</style></head>
+<body><div class="v-barra"><b>Ficha de su página</b><span class="sp"></span><span class="peso" id="v-peso"></span><button class="v-bt" onclick="vGuardar()">Guardar</button><button class="v-bt p" onclick="vEnviar()">Enviar la ficha</button></div><div class="v-aviso"><b>Esto es su página, con los espacios en blanco.</b> Lo que tenga borde punteado se escribe encima. Los recuadros son para subir fotos: pulse y escoja la imagen. Lo que no tenga, márquelo como «no la tengo». Guarde cada tanto: puede cerrar y seguir después.<div style="margin-top:10px"><label style="font-size:12.5px;opacity:.8">Su WhatsApp, con indicativo y sin espacios</label><input class="v-ed" type="text" data-vk="wa" placeholder="573001234567" style="max-width:260px"></div></div><div class="v-barra"><b>Módulo de catálogo</b><span class="sp"></span><span class="peso" id="v-peso"></span><button class="v-bt" onclick="vGuardar()">Guardar</button><button class="v-bt" onclick="vPublicar()">Descargar mi página</button><button class="v-bt p" onclick="vEnviar()">Enviar cambios</button></div><div class="v-aviso"><b>Este es el módulo de su catálogo.</b> Aquí crea líneas de producto y maneja sus fichas: cambia precios, marca lo agotado, agrega o quita fichas y sube fotos nuevas. Lo demás de su página no se toca desde aquí. Cuando termine, pulse «Enviar cambios» y nosotros publicamos el mismo día.</div>
 
-<header>
-  <h1>Ficha de producto</h1>
-  <span class="sub">Vitrina</span>
-  <span class="sp"></span>
-  <span class="peso" id="peso"></span>
-  <button class="btn" onclick="guardar()">Guardar mi archivo</button>
-  <button class="btn p" onclick="enviar()">Enviar la ficha</button>
-</header>
+<header class="top"><div class="wrap">
+  <div class="marca">
+    <div>
+      <div class="mono"><input class="v-ed" data-vk="c2" placeholder="Tiraje corto · Hecho en Colombia" type="text"></div>
+      <h1><input class="v-ed" data-vk="c1" placeholder="Crudo" type="text"></h1>
+    </div>
+    <div class="reg" aria-hidden="true"></div>
+  </div>
+  <p class="lema"><textarea class="v-ed" data-vk="c3" placeholder="Camisetas estampadas en tiraje corto. Vendemos por redes y enviamos a todo el país." rows="3"></textarea></p>
+  <div class="datos">
+    <span class="chip lleno"><input class="v-ed" data-vk="c4" placeholder="Estampando desde 2021" type="text"></span>
+    <span class="chip rojo"><input class="v-ed" data-vk="c5" placeholder="1.240 pedidos enviados" type="text"></span>
+    <span class="chip"><input class="v-ed" data-vk="c6" placeholder="Pago contra entrega" type="text"></span>
+  </div>
+</div></header>
 
-<main>
-  <div class="nav" id="nav"></div>
-  <div class="hoja" id="hoja"></div>
-</main>
+<section class="seccion"><div class="wrap">
+  <div class="mono">Aquí publicamos todo</div>
+  <h2>Nuestras redes</h2>
+  <p style="max-width:44ch;margin-bottom:16px">Novedades, tirajes nuevos y cómo lo hacemos. Lo que ve aquí se actualiza cuando publicamos.</p>
+  <div class="redes">
+    <div class="red" data-vk="c7"><b>TikTok</b><div class="v-estado" data-vk="c7"><button type="button" data-e="tengo">La tengo</button><button type="button" data-e="no">No la tengo</button><button type="button" data-e="abrir">Quiero abrirla</button></div><div class="v-cuerpo"><input class="v-ed v-chico" type="text" data-vk="c7u" placeholder="@crudo · 48K"><input class="v-ed v-chico" type="text" data-vk="c7l" placeholder="https://…"></div></div>
+    <div class="red" data-vk="c8"><b>Instagram</b><div class="v-estado" data-vk="c8"><button type="button" data-e="tengo">La tengo</button><button type="button" data-e="no">No la tengo</button><button type="button" data-e="abrir">Quiero abrirla</button></div><div class="v-cuerpo"><input class="v-ed v-chico" type="text" data-vk="c8u" placeholder="@crudo · 12K"><input class="v-ed v-chico" type="text" data-vk="c8l" placeholder="https://…"></div></div>
+    <div class="red" data-vk="c9"><b>Facebook</b><div class="v-estado" data-vk="c9"><button type="button" data-e="tengo">La tengo</button><button type="button" data-e="no">No la tengo</button><button type="button" data-e="abrir">Quiero abrirla</button></div><div class="v-cuerpo"><input class="v-ed v-chico" type="text" data-vk="c9u" placeholder="Crudo"><input class="v-ed v-chico" type="text" data-vk="c9l" placeholder="https://…"></div></div>
+    <div class="red" data-vk="c10"><b>YouTube</b><div class="v-estado" data-vk="c10"><button type="button" data-e="tengo">La tengo</button><button type="button" data-e="no">No la tengo</button><button type="button" data-e="abrir">Quiero abrirla</button></div><div class="v-cuerpo"><input class="v-ed v-chico" type="text" data-vk="c10u" placeholder="Cómo se estampa"><input class="v-ed v-chico" type="text" data-vk="c10l" placeholder="https://…"></div></div>
+    <div class="red" data-vk="c11"><b>Google</b><div class="v-estado" data-vk="c11"><button type="button" data-e="tengo">La tengo</button><button type="button" data-e="no">No la tengo</button><button type="button" data-e="abrir">Quiero abrirla</button></div><div class="v-cuerpo"><input class="v-ed v-chico" type="text" data-vk="c11u" placeholder="Ficha y reseñas"><input class="v-ed v-chico" type="text" data-vk="c11l" placeholder="https://…"></div></div>
+  </div>
+</div></section>
 
-<script type="application/json" id="datos">
-{
- "negocio": {"nombre":"","oficio":"","frase":"","desde":"","ciudad":"","whatsapp":"","tipo":"Tengo local: la gente viene a mi negocio",
-   "direccion":"","horario":"","respuesta":"","persona":"","cifra":""},
- "enlaces": {"google":"","maps":"","waze":"","instagram":"","tiktok":"","facebook":"","youtube":"",
-   "resenas":"","mercadolibre":"","reputacion":"","tiktokshop":"","tiendapropia":"","rastreo":"","otro":""},
- "fotos": [],
- "videos": [],
- "productos": [],
- "textos": {"quienes":"","distinto":"","comprar":"","pagos":"","envios":"","cambios":""},
- "faq": [],
- "extras": [
-  {"titulo":"","que":"","texto":"","link":"","fotos":[]},
-  {"titulo":"","que":"","texto":"","link":"","fotos":[]},
-  {"titulo":"","que":"","texto":"","link":"","fotos":[]},
-  {"titulo":"","que":"","texto":"","link":"","fotos":[]},
-  {"titulo":"","que":"","texto":"","link":"","fotos":[]}
- ],
- "notas": ""
+<section class="seccion"><div class="wrap">
+  <div class="mono">También nos encuentra en</div>
+  <h2>Nuestras tiendas</h2>
+  <div class="tiendas" id="vrep3" data-vrep="vrep3">
+    <div class="tienda" data-vk="c12"><b>Mercado Libre</b><div class="v-estado" data-vk="c12"><button type="button" data-e="tengo">La tengo</button><button type="button" data-e="no">No la tengo</button><button type="button" data-e="abrir">Quiero abrirla</button></div><div class="v-cuerpo"><input class="v-ed v-chico" type="text" data-vk="c12u" placeholder="★ Verde · 940 ventas"><input class="v-ed v-chico" type="text" data-vk="c12l" placeholder="https://…"></div></div>
+    <div class="tienda" data-vk="c13"><b>TikTok Shop</b><div class="v-estado" data-vk="c13"><button type="button" data-e="tengo">La tengo</button><button type="button" data-e="no">No la tengo</button><button type="button" data-e="abrir">Quiero abrirla</button></div><div class="v-cuerpo"><input class="v-ed v-chico" type="text" data-vk="c13u" placeholder="Tienda verificada"><input class="v-ed v-chico" type="text" data-vk="c13l" placeholder="https://…"></div></div>
+    <div class="tienda" data-vk="c14"><b>Google</b><div class="v-estado" data-vk="c14"><button type="button" data-e="tengo">La tengo</button><button type="button" data-e="no">No la tengo</button><button type="button" data-e="abrir">Quiero abrirla</button></div><div class="v-cuerpo"><input class="v-ed v-chico" type="text" data-vk="c14u" placeholder="Ficha y reseñas"><input class="v-ed v-chico" type="text" data-vk="c14l" placeholder="https://…"></div></div>
+    <div class="tienda" data-vk="c15"><b>Rastrear pedido</b><div class="v-estado" data-vk="c15"><button type="button" data-e="tengo">La tengo</button><button type="button" data-e="no">No la tengo</button><button type="button" data-e="abrir">Quiero abrirla</button></div><div class="v-cuerpo"><input class="v-ed v-chico" type="text" data-vk="c15u" placeholder="Con su número de guía"><input class="v-ed v-chico" type="text" data-vk="c15l" placeholder="https://…"></div></div>
+  </div><button class="v-mas" onclick="vAgregar('vrep3')" style="margin-top: 12px;">＋ Agregar otra tienda</button>
+</div></section>
+
+<section class="seccion"><div class="wrap">
+  <div class="mono">Se actualiza solo cuando publican</div>
+  <h2>Lo último</h2>
+  <div class="feed">
+    <div class="clip" data-vclip="c1"><div class="v-clip-cuerpo"><b>TIKTOKúltimo video</b><input class="v-ed v-chico" type="text" data-vk="c1l" placeholder="Pegue el enlace de la publicación"></div></div>
+    <div class="clip" data-vclip="c2"><div class="v-clip-cuerpo"><b>INSTAGRAMúltimo reel</b><input class="v-ed v-chico" type="text" data-vk="c2l" placeholder="Pegue el enlace de la publicación"></div></div>
+    <div class="clip" data-vclip="c3"><div class="v-clip-cuerpo"><b>FACEBOOKúltima publicación</b><input class="v-ed v-chico" type="text" data-vk="c3l" placeholder="Pegue el enlace de la publicación"></div></div>
+    <div class="clip" data-vclip="c4"><div class="v-clip-cuerpo"><b>YOUTUBEúltimo video</b><input class="v-ed v-chico" type="text" data-vk="c4l" placeholder="Pegue el enlace de la publicación"></div></div>
+  </div>
+</div></section>
+
+<section class="seccion"><div class="wrap">
+  <div class="mono">Disponible ahora</div>
+  <h2>Tiraje actual</h2>
+  <div class="grid" id="vrep1" data-vrep="vrep1" data-vcat="1" data-vok="pedir" data-vokt="Pedir" data-vag="pedir agotado" data-vagt="Agotada">
+    <div class="item" data-vest="vrep1e0" data-vest0="Disponible">
+      <div class="img v-slot" data-vk="c5"><img class="v-img" alt=""><span class="v-lbl">FOTO 1:1camiseta</span><input type="file" accept="image/*" class="v-file" data-vk="c5"></div>
+      <div class="cuerpo">
+        <h3><input class="v-ed" data-vk="c8" placeholder="Serie Montaña" type="text"></h3>
+        <div class="val"><input class="v-ed" data-vk="c11" placeholder="$79.000" type="text"></div>
+        <div class="tallas"><input class="v-ed" data-vk="c12" placeholder="S · M · L · XL" type="text"></div>
+        <div class="v-est-ficha v-estado" data-vk="vrep1e0" data-est="1"><button type="button" data-e="Disponible">Disponible</button><button type="button" data-e="Agotado">Agotado</button><button type="button" data-e="Por encargo">Por encargo</button></div><a class="pedir v-cta" href="javascript:void 0" rel="noopener" data-vhref="javascript:void 0">Pedir</a>
+      </div>
+    </div>
+    <div class="item" data-vest="vrep1e1" data-vest0="Disponible">
+      <div class="img v-slot" data-vk="c6"><img class="v-img" alt=""><span class="v-lbl">FOTO 1:1camiseta</span><input type="file" accept="image/*" class="v-file" data-vk="c6"></div>
+      <div class="cuerpo">
+        <h3><input class="v-ed" data-vk="c9" placeholder="Ruido Blanco" type="text"></h3>
+        <div class="val"><input class="v-ed" data-vk="c13" placeholder="$79.000" type="text"></div>
+        <div class="tallas"><input class="v-ed" data-vk="c14" placeholder="M · L · XL" type="text"></div>
+        <div class="v-est-ficha v-estado" data-vk="vrep1e1" data-est="1"><button type="button" data-e="Disponible">Disponible</button><button type="button" data-e="Agotado">Agotado</button><button type="button" data-e="Por encargo">Por encargo</button></div><a class="pedir v-cta" href="javascript:void 0" rel="noopener" data-vhref="javascript:void 0">Pedir</a>
+      </div>
+    </div>
+    <div class="item" data-vest="vrep1e2" data-vest0="Agotado">
+      <div class="img v-slot" data-vk="c7"><img class="v-img" alt=""><span class="v-lbl">FOTO 1:1camiseta</span><input type="file" accept="image/*" class="v-file" data-vk="c7"></div>
+      <div class="cuerpo">
+        <h3><input class="v-ed" data-vk="c10" placeholder="Cuadro Rojo" type="text"></h3>
+        <div class="val"><input class="v-ed" data-vk="c15" placeholder="$85.000" type="text"></div>
+        <div class="tallas"><input class="v-ed" data-vk="c16" placeholder="Agotada · vuelve en marzo" type="text"></div>
+        <div class="v-est-ficha v-estado" data-vk="vrep1e2" data-est="1"><button type="button" data-e="Disponible">Disponible</button><button type="button" data-e="Agotado">Agotado</button><button type="button" data-e="Por encargo">Por encargo</button></div><span class="pedir agotado v-cta">Agotada</span>
+      </div>
+    </div>
+  </div><button class="v-mas" onclick="vAgregar('vrep1')" style="margin-top: 12px;">＋ Agregar otra ficha de producto</button>
+</div></section>
+
+<section class="seccion"><div class="wrap">
+  <div class="mono">Antes de que pregunte</div>
+  <h2>Cómo compra</h2>
+  <div class="confia">
+    <div class="caja">
+      <h3>Envíos</h3>
+      <ul id="vrep4" data-vrep="vrep4">
+        <li><input class="v-ed" data-vk="c30" placeholder="Ciudades principales: 2 a 3 días" type="text"></li>
+        <li><input class="v-ed" data-vk="c31" placeholder="Resto del país: 3 a 5 días" type="text"></li>
+        <li><input class="v-ed" data-vk="c32" placeholder="Envío gratis desde $150.000" type="text"></li>
+        <li><input class="v-ed" data-vk="c33" placeholder="Se envía guía de rastreo por WhatsApp" type="text"></li>
+      </ul><button class="v-mas" onclick="vAgregar('vrep4')" style="margin-top: 12px;">＋ Agregar otro renglón</button>
+    </div>
+    <div class="caja">
+      <h3>Pagos</h3>
+      <ul id="vrep5" data-vrep="vrep5">
+        <li><input class="v-ed" data-vk="c34" placeholder="Contra entrega en todo el país" type="text"></li>
+        <li><input class="v-ed" data-vk="c35" placeholder="Nequi, Daviplata, transferencia" type="text"></li>
+        <li><input class="v-ed" data-vk="c36" placeholder="Nunca pedimos datos de la tarjeta por chat" type="text"></li>
+      </ul><button class="v-mas" onclick="vAgregar('vrep5')" style="margin-top: 12px;">＋ Agregar otro renglón</button>
+    </div>
+    <div class="caja">
+      <h3>Cambios</h3>
+      <p><input class="v-ed" data-vk="c37" placeholder="Cambio de talla gratis dentro de los primeros 8 días, siempre que la camiseta no se haya usado ni lavado." type="text"></p>
+    </div>
+    <div class="caja">
+      <h3>Quién responde</h3>
+      <p><input class="v-ed" data-vk="c38" placeholder="Laura Beltrán — dueña del taller. Contesta el WhatsApp de lunes a sábado, de 9:00 a.m. a 6:00 p.m." type="text"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="seccion"><div class="wrap">
+  <div class="mono">Preguntas frecuentes</div>
+  <h2>Lo que más nos preguntan</h2>
+  <div class="faq" id="vrep1" data-vrep="vrep1">
+    <details open=""><summary><input class="v-ed" data-vk="c20" placeholder="¿Cómo sé qué talla pedir?" type="text"></summary><p><textarea class="v-ed" data-vk="c25" placeholder="Cada camiseta tiene su tabla de medidas en centímetros. Si tiene dudas, escríbanos su estatura y contextura y le decimos cuál le queda mejor." rows="3"></textarea></p></details>
+    <details><summary><input class="v-ed" data-vk="c21" placeholder="¿Puedo pagar cuando reciba?" type="text"></summary><p><textarea class="v-ed" data-vk="c26" placeholder="Sí. El pago contra entrega está disponible en todo el país, sin costo adicional." rows="3"></textarea></p></details>
+    <details><summary><input class="v-ed" data-vk="c22" placeholder="¿Cuánto tarda en llegar?" type="text"></summary><p><textarea class="v-ed" data-vk="c27" placeholder="Entre 2 y 3 días hábiles en ciudades principales, y de 3 a 5 en el resto del país. Le enviamos el número de guía apenas sale." rows="3"></textarea></p></details>
+    <details><summary><input class="v-ed" data-vk="c23" placeholder="¿Y si no me queda?" type="text"></summary><p><textarea class="v-ed" data-vk="c28" placeholder="Cambio de talla gratis dentro de los primeros 8 días, siempre que no se haya usado ni lavado." rows="3"></textarea></p></details>
+    <details><summary><input class="v-ed" data-vk="c24" placeholder="¿Hacen diseños por encargo?" type="text"></summary><p><textarea class="v-ed" data-vk="c29" placeholder="Sí, desde 10 unidades. Escríbanos con la idea y le cotizamos el tiraje." rows="3"></textarea></p></details>
+  </div><button class="v-mas" onclick="vAgregar('vrep1')" style="margin-top: 12px;">＋ Agregar otra pregunta</button>
+</div></section>
+
+<section class="seccion"><div class="wrap">
+  <div class="mono">Prueba</div>
+  <h2>Entregas reales</h2>
+  <div class="muro" id="vrep2" data-vrep="vrep2">
+    <div class="captura v-slot" data-vk="c16"><img class="v-img" alt=""><span class="v-lbl">CAPTURAcliente</span><input type="file" accept="image/*" class="v-file" data-vk="c16"></div>
+    <div class="captura v-slot" data-vk="c17"><img class="v-img" alt=""><span class="v-lbl">CAPTURAcliente</span><input type="file" accept="image/*" class="v-file" data-vk="c17"></div>
+    <div class="captura v-slot" data-vk="c18"><img class="v-img" alt=""><span class="v-lbl">CAPTURAcliente</span><input type="file" accept="image/*" class="v-file" data-vk="c18"></div>
+  </div><button class="v-mas" onclick="vAgregar('vrep2')" style="margin-top: 12px;">＋ Agregar otra foto de cliente</button>
+  <div class="primera">
+    <h3>Somos nuevos en Google</h3>
+    <p>Si le gustó su camiseta, una reseña nos ayuda a que más gente confíe en pedirnos.</p>
+    <a href="javascript:void 0" rel="noopener" data-vhref="javascript:void 0">Dejar mi primera estrella</a>
+  </div>
+</div></section>
+
+<div class="wrap pie">
+  <div class="qr v-slot" data-vk="c19"><img class="v-img" alt=""><span class="v-lbl">CÓDIGO QR</span><input type="file" accept="image/*" class="v-file" data-vk="c19"></div>
+  <div>Este código va impreso en la etiqueta y en el empaque. Quien lo escanee llega al catálogo actualizado, a las redes y al WhatsApp.</div>
+</div>
+
+<div class="fija"><a href="javascript:void 0" rel="noopener" data-vhref="javascript:void 0">Escribir por WhatsApp</a></div>
+
+
+
+<div class="v-fin"><h3>¿Algo que quiera cambiar por fuera de las fichas?</h3><p style="opacity:.8">Precios de envío, preguntas, textos, redes. Escríbalo aquí y lo hacemos nosotros.</p><textarea data-vk="notas" rows="3" placeholder="Ej: cambiar el envío gratis de 150 a 180 mil."></textarea><h3 style="margin-top:24px">Cuando termine</h3><ol><li>Pulse <b>Enviar cambios</b> arriba.</li><li>Se le descarga un archivo a la carpeta <b>Descargas</b>.</li><li>Se abre WhatsApp: <b>adjunte ese archivo con el clip</b> y listo.</li></ol><p style="margin-top:14px;opacity:.8">Publicamos el mismo día.</p></div><script type="application/json" id="v-datos">{"wa":"","extras":[],"clones":[],"rn":0,"modo":"panel"}</script><script type="application/json" id="v-plantillas">{"vrep1":{"html":"\u003cdiv class=\"item\" data-vest=\"vrep1e0\" data-vest0=\"Disponible\">\n      \u003cdiv class=\"img v-slot\" data-vk=\"c5\">\u003cimg class=\"v-img\" alt=\"\">\u003cspan class=\"v-lbl\">FOTO 1:1camiseta\u003c/span>\u003cinput type=\"file\" accept=\"image/*\" class=\"v-file\" data-vk=\"c5\">\u003c/div>\n      \u003cdiv class=\"cuerpo\">\n        \u003ch3>\u003cinput class=\"v-ed\" data-vk=\"c8\" placeholder=\"Serie Montaña\" type=\"text\">\u003c/h3>\n        \u003cdiv class=\"val\">\u003cinput class=\"v-ed\" data-vk=\"c11\" placeholder=\"$79.000\" type=\"text\">\u003c/div>\n        \u003cdiv class=\"tallas\">\u003cinput class=\"v-ed\" data-vk=\"c12\" placeholder=\"S · M · L · XL\" type=\"text\">\u003c/div>\n        \u003cdiv class=\"v-est-ficha v-estado\" data-vk=\"vrep1e0\" data-est=\"1\">\u003cbutton type=\"button\" data-e=\"Disponible\">Disponible\u003c/button>\u003cbutton type=\"button\" data-e=\"Agotado\">Agotado\u003c/button>\u003cbutton type=\"button\" data-e=\"Por encargo\">Por encargo\u003c/button>\u003c/div>\u003ca class=\"pedir v-cta\" href=\"https://wa.me/57XXXXXXXXXX?text=Hola%2C%20quiero%20la%20camiseta%20Serie%20Monta%C3%B1a.%20Talla%3A%20\" target=\"_blank\" rel=\"noopener\">Pedir\u003c/a>\n      \u003c/div>\n    \u003c/div>","et":"ficha de producto"}}</script><script id="v-motor">
+var V = JSON.parse(document.getElementById('v-datos').textContent);
+var WAV = "573192493401";
+
+function vSet(k, val){ V[k] = val; vMedir() }
+function vMedir(){
+  var m = new Blob([JSON.stringify(V)]).size / 1048576;
+  var e = document.getElementById('v-peso');
+  if(e){ e.textContent = m.toFixed(1) + " MB"; e.style.color = m > 20 ? "#E8A79B" : "" }
 }
-</script>
-<script>
-var WA_VITRINA = "573192493401";
-var D = JSON.parse(document.getElementById('datos').textContent);
 
-/* ─────────── secciones ─────────── */
-var SEC = [
- {id:"negocio",  nom:"El negocio",  listo:function(){ return D.negocio.nombre && D.negocio.oficio && D.negocio.whatsapp }},
- {id:"enlaces",  nom:"Enlaces",     listo:function(){ return Object.keys(D.enlaces).some(function(k){ return D.enlaces[k] }) }},
- {id:"fotos",    nom:"Fotos",       listo:function(){ return D.fotos.length >= 4 }},
- {id:"videos",   nom:"Videos",      listo:function(){ return D.videos.length >= 1 }},
- {id:"productos",nom:"Productos",   listo:function(){ return D.productos.length >= 3 }},
- {id:"textos",   nom:"Textos",      listo:function(){ return D.textos.quienes && D.textos.distinto }},
- {id:"faq",      nom:"Preguntas",   listo:function(){ return D.faq.filter(function(f){return f.p && f.r}).length >= 3 }},
- {id:"extras",   nom:"Secciones nuevas", listo:function(){ return D.extras.some(function(e){ return e.titulo }) }},
- {id:"enviar",   nom:"Revisar y enviar", listo:function(){ return false }}
-];
-var act = "negocio";
-
-/* ─────────── utilidades ─────────── */
-function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){
-  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c] }) }
-
-function set(ruta, val){
-  var p = ruta.split("."), o = D;
-  for(var i=0;i<p.length-1;i++){ o = o[/^\d+$/.test(p[i]) ? +p[i] : p[i]] }
-  var k = p[p.length-1];
-  o[/^\d+$/.test(k) ? +k : k] = val;
-  medir();
-}
-function texto(et, val, ruta, ayuda, largo){
-  return '<div class="campo"><label>'+et+'</label>'
-    + (largo ? '<textarea oninput="set(\''+ruta+'\',this.value)">'+esc(val)+'</textarea>'
-             : '<input type="text" value="'+esc(val)+'" oninput="set(\''+ruta+'\',this.value)">')
-    + (ayuda ? '<p class="ayuda">'+ayuda+'</p>' : '') + '</div>';
-}
-function opciones(et, val, ruta, lista, ayuda){
-  return '<div class="campo"><label>'+et+'</label><select onchange="set(\''+ruta+'\',this.value);pintar()">'
-    + lista.map(function(o){ return '<option'+(val===o?' selected':'')+'>'+o+'</option>' }).join('')
-    + '</select>' + (ayuda ? '<p class="ayuda">'+ayuda+'</p>' : '') + '</div>';
-}
-function pesoTotal(){ return new Blob([JSON.stringify(D)]).size / 1048576 }
-function medir(){
-  var m = pesoTotal(), e = document.getElementById('peso');
-  e.textContent = m.toFixed(1) + " MB";
-  e.className = "peso" + (m > 20 ? " alto" : "");
+function vComprimir(f, listo){
+  var img = new Image();
+  img.onload = function(){
+    var max = 1600, r = Math.min(1, max / Math.max(img.width, img.height));
+    var c = document.createElement("canvas");
+    c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    listo(c.toDataURL("image/webp", 0.82));
+  };
+  img.src = URL.createObjectURL(f);
 }
 
-/* fotos: se recortan y comprimen aquí mismo */
-function subirFoto(input){
-  var fs = Array.prototype.slice.call(input.files);
-  fs.forEach(function(f){
-    var img = new Image();
-    img.onload = function(){
-      var max = 1600, r = Math.min(1, max/Math.max(img.width, img.height));
-      var c = document.createElement("canvas");
-      c.width = Math.round(img.width*r); c.height = Math.round(img.height*r);
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      D.fotos.push({img: c.toDataURL("image/webp", 0.82), txt: "", uso: "Producto", nombre: f.name});
-      pintar();
-    };
-    img.src = URL.createObjectURL(f);
+function vEnlazar(raiz){
+  raiz.querySelectorAll('.v-ed').forEach(function(c){
+    var k = c.dataset.vk; if(!k) return;
+    if(V[k] != null) c.value = V[k];
+    c.oninput = function(){ vSet(k, this.value) };
   });
-  input.value = "";
-}
-
-function subirFotoExtra(input, k){
-  var fs = Array.prototype.slice.call(input.files);
-  fs.forEach(function(f){
-    var img = new Image();
-    img.onload = function(){
-      var max = 1600, r = Math.min(1, max/Math.max(img.width, img.height));
-      var c = document.createElement("canvas");
-      c.width = Math.round(img.width*r); c.height = Math.round(img.height*r);
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      D.extras[k].fotos.push({img: c.toDataURL("image/webp", 0.82), txt: ""});
-      pintar();
+  raiz.querySelectorAll('.v-file').forEach(function(inp){
+    var k = inp.dataset.vk;
+    var slot = inp.closest('.v-slot');
+    if(V[k]){ slot.querySelector('.v-img').src = V[k]; slot.classList.add('lleno') }
+    inp.onchange = function(){
+      var f = this.files[0]; if(!f) return;
+      vComprimir(f, function(d){
+        V[k] = d;
+        slot.querySelector('.v-img').src = d;
+        slot.classList.add('lleno');
+        vMedir();
+      });
     };
-    img.src = URL.createObjectURL(f);
   });
-  input.value = "";
-}
-function quitarFotoExtra(k, i){ D.extras[k].fotos.splice(i,1); pintar() }
-
-var TOPE_VIDEO = 12 * 1048576;
-function subirVideo(input){
-  var f = input.files[0]; if(!f) return;
-  if(f.size > TOPE_VIDEO){
-    alert("Ese video pesa " + (f.size/1048576).toFixed(1) + " MB y el tope es 12 MB.\n\n"
-      + "Dos salidas:\n· Recórtelo a 15 o 20 segundos desde el celular.\n"
-      + "· O súbalo a TikTok, Instagram o YouTube y pegue el enlace aquí abajo.");
-    input.value = ""; return;
-  }
-  var r = new FileReader();
-  r.onload = function(){ D.videos.push({archivo: r.result, txt: "", nombre: f.name, link: ""}); pintar() };
-  r.readAsDataURL(f);
-  input.value = "";
-}
-
-/* ─────────── páginas ─────────── */
-function pagina(){
-  var h = "";
-
-  if(act === "negocio"){
-    h += '<h2>El negocio</h2><p class="guia">Lo básico. Con esto arranca la página.</p><div class="zona">'
-      + '<div class="dos">' + texto("Nombre del negocio", D.negocio.nombre, "negocio.nombre")
-      + texto("A qué se dedica", D.negocio.oficio, "negocio.oficio", "Ej: Veterinaria y tienda de mascotas") + '</div>'
-      + texto("Una frase que lo describa", D.negocio.frase, "negocio.frase", "Corta. Lo que lo hace distinto.", true)
-      + '<div class="dos">' + texto("Atendiendo desde (año)", D.negocio.desde, "negocio.desde", "El año en que abrió el negocio")
-      + texto("Ciudad", D.negocio.ciudad, "negocio.ciudad") + '</div>'
-      + texto("WhatsApp", D.negocio.whatsapp, "negocio.whatsapp", "Con indicativo y sin espacios: 573001234567")
-      + '<div class="campo"><label>¿Cómo le compran?</label><select onchange="set(\'negocio.tipo\',this.value);pintar()">'
-      + ["Tengo local: la gente viene a mi negocio","No tengo local: yo les llego a ellos","Las dos cosas"]
-          .map(function(o){ return '<option'+(D.negocio.tipo===o?' selected':'')+'>'+o+'</option>' }).join('')
-      + '</select></div>';
-    if(D.negocio.tipo.indexOf("Tengo local") === 0 || D.negocio.tipo === "Las dos cosas"){
-      h += texto("Dirección", D.negocio.direccion, "negocio.direccion")
-        +  texto("Horario de atención", D.negocio.horario, "negocio.horario", "Ej: Lunes a sábado, 8 a.m. – 7 p.m.", true);
-    }
-    if(D.negocio.tipo.indexOf("No tengo local") === 0 || D.negocio.tipo === "Las dos cosas"){
-      h += texto("Horario de respuesta", D.negocio.respuesta, "negocio.respuesta", "A qué horas contesta el WhatsApp");
-    }
-    h += '<div class="dos">'
-      + texto("Quién responde", D.negocio.persona, "negocio.persona", "Nombre de la persona que atiende")
-      + texto("Cifra de operación", D.negocio.cifra, "negocio.cifra", "Ej: 1.240 pedidos enviados. Es prueba, no adorno.")
-      + '</div></div>';
-  }
-
-  if(act === "enlaces"){
-    h += '<h2>Enlaces</h2><p class="guia">Pegue las direcciones completas, las que empiezan por https. '
-      + 'Lo que no tenga, déjelo vacío: en la página queda el espacio marcado y lo abrimos después.</p><div class="zona">'
-      + texto("Ficha de Google", D.enlaces.google, "enlaces.google")
-      + '<div class="dos">' + texto("Google Maps", D.enlaces.maps, "enlaces.maps")
-      + texto("Waze", D.enlaces.waze, "enlaces.waze") + '</div>'
-      + '<div class="dos">' + texto("Instagram", D.enlaces.instagram, "enlaces.instagram")
-      + texto("TikTok", D.enlaces.tiktok, "enlaces.tiktok") + '</div>'
-      + '<div class="dos">' + texto("Facebook", D.enlaces.facebook, "enlaces.facebook")
-      + texto("YouTube", D.enlaces.youtube, "enlaces.youtube") + '</div>'
-      + texto("Enlace para pedir reseña en Google", D.enlaces.resenas, "enlaces.resenas")
-      + '<h2 style="margin-top:22px">Dónde más lo encuentran</h2>'
-      + '<p class="guia">Si vende por redes, esto pesa más que todo lo demás: la reputación que ya tiene '
-      + 'en otro lado convence más que lo que usted diga de usted mismo.</p>'
-      + '<div class="dos">' + texto("Mercado Libre", D.enlaces.mercadolibre, "enlaces.mercadolibre")
-      + texto("Reputación y ventas", D.enlaces.reputacion, "enlaces.reputacion", "Ej: reputación verde · 940 ventas") + '</div>'
-      + '<div class="dos">' + texto("TikTok Shop", D.enlaces.tiktokshop, "enlaces.tiktokshop")
-      + texto("Tienda propia", D.enlaces.tiendapropia, "enlaces.tiendapropia") + '</div>'
-      + texto("Rastreo de pedido", D.enlaces.rastreo, "enlaces.rastreo", "El enlace donde el cliente sigue su guía")
-      + texto("Otro enlace", D.enlaces.otro, "enlaces.otro") + '</div>';
-  }
-
-  if(act === "fotos"){
-    h += '<h2>Fotos</h2><p class="guia">Con el celular, horizontal, con luz de día. No hace falta fotógrafo. '
-      + 'Se comprimen solas al cargarlas, así que suba las originales sin miedo.</p>'
-      + '<div class="para"><b>Lo mínimo que sirve:</b> el logo · el frente o el sitio de trabajo · '
-      + 'tres o cuatro de lo que vende · la persona que atiende. Si vende por encargo, agregue una entrega real.</div>'
-      + '<div class="zona"><div class="campo"><input type="file" accept="image/*" multiple onchange="subirFoto(this)"></div>';
-    D.fotos.forEach(function(f, i){
-      h += '<div class="item"><div class="cab"><b>Foto '+(i+1)+'</b>'
-        + '<button class="mini" onclick="mover(\'fotos\','+i+',-1)">↑</button>'
-        + '<button class="mini" onclick="mover(\'fotos\','+i+',1)">↓</button>'
-        + '<button class="mini" onclick="quitar(\'fotos\','+i+')">✕</button></div>'
-        + '<div class="med"><img src="'+f.img+'" alt="">'
-        + '<div style="flex:1">'
-        + opciones("¿Para qué es?", f.uso || "Producto", "fotos."+i+".uso",
-            ["Logo","Portada","Producto","Cómo se hace o el taller","Quién responde","Entrega real de un cliente","El local o el frente","Otra"])
-        + texto("¿Qué se ve?", f.txt, "fotos."+i+".txt", "Ej: camiseta Serie Montaña, frente") + '</div></div></div>';
-    });
-    if(!D.fotos.length) h += '<p class="guia">Todavía no ha cargado ninguna.</p>';
-    h += '</div>';
-  }
-
-  if(act === "videos"){
-    h += '<h2>Videos</h2><p class="guia">Cortos, de 15 a 30 segundos. Lo que ya publica en redes sirve.</p>'
-      + '<div class="para"><b>Lo más fácil:</b> si el video ya está en TikTok, Instagram o YouTube, pegue el enlace '
-      + 'y listo. Adjunte el archivo solo si no está publicado en ninguna parte. Tope de 12 MB por video: '
-      + 'un clip de 20 segundos del celular pesa menos que eso.</div>'
-      + '<div class="zona"><div class="dos">'
-      + '<div class="campo"><label>Pegar un enlace de video</label>'
-      + '<input type="text" id="nuevoLink" placeholder="https://..."> '
-      + '<p class="ayuda"><button class="btn" style="margin-top:6px" onclick="agregarLink()">Agregar enlace</button></p></div>'
-      + '<div class="campo"><label>O adjuntar un clip corto</label><input type="file" accept="video/*" onchange="subirVideo(this)">'
-      + '<p class="ayuda">Máximo 12 MB.</p></div></div>';
-    D.videos.forEach(function(v, i){
-      h += '<div class="item"><div class="cab"><b>Video '+(i+1)+'</b>'
-        + '<button class="mini" onclick="quitar(\'videos\','+i+')">✕</button></div><div class="med">'
-        + (v.archivo ? '<video src="'+v.archivo+'" controls muted></video>'
-                     : '<div style="width:120px;font-size:12px;color:var(--gris);word-break:break-all">'+esc(v.link)+'</div>')
-        + '<div style="flex:1">' + texto("¿Qué se ve?", v.txt, "videos."+i+".txt") + '</div></div></div>';
-    });
-    if(!D.videos.length) h += '<p class="guia">Todavía no ha agregado ninguno. No es obligatorio, pero ayuda mucho.</p>';
-    h += '</div>';
-  }
-
-  if(act === "productos"){
-    h += '<h2>Productos o servicios</h2><p class="guia">Lo que aparece en el catálogo. '
-      + 'Cada uno lleva su propio botón de WhatsApp con el mensaje ya escrito.</p><div class="zona">';
-    D.productos.forEach(function(p, i){
-      h += '<div class="item"><div class="cab"><b>'+(p.nombre ? esc(p.nombre) : 'Sin nombre')+'</b>'
-        + '<button class="mini" onclick="mover(\'productos\','+i+',-1)">↑</button>'
-        + '<button class="mini" onclick="mover(\'productos\','+i+',1)">↓</button>'
-        + '<button class="mini" onclick="quitar(\'productos\','+i+')">✕</button></div>'
-        + '<div class="dos">' + texto("Nombre", p.nombre, "productos."+i+".nombre")
-        + texto("Precio", p.precio, "productos."+i+".precio", "O escriba: consultar") + '</div>'
-        + texto("Descripción", p.desc, "productos."+i+".desc", "", true)
-        + '<div class="dos">' + texto("Categoría", p.cat, "productos."+i+".cat", "Para agrupar el catálogo. Opcional.")
-        + texto("Tallas o presentaciones", p.tallas, "productos."+i+".tallas", "Ej: S · M · L · XL   ·   Libra   ·   Paca de 12") + '</div>'
-        + opciones("¿Está disponible?", p.estado || "Disponible", "productos."+i+".estado",
-            ["Disponible","Agotado","Vuelve pronto","Por encargo"])
-        + texto("¿Cuál foto le corresponde?", p.foto, "productos."+i+".foto", "El número de la foto, o cómo se llama el archivo")
-        + '</div>';
-    });
-    h += '<button class="btn" onclick="agregar(\'productos\',{nombre:\'\',precio:\'\',desc:\'\',cat:\'\',tallas:\'\',estado:\'Disponible\',foto:\'\'})">＋ Agregar producto</button></div>';
-  }
-
-  if(act === "textos"){
-    h += '<h2>Textos</h2><p class="guia">Escriba como le hablaría a un cliente en el mostrador. '
-      + 'Nosotros lo ajustamos: no se preocupe por la redacción.</p><div class="zona">'
-      + texto("¿Quiénes son?", D.textos.quienes, "textos.quienes", "Tres o cuatro líneas. Desde cuándo, quién está detrás, qué hacen.", true)
-      + texto("¿Qué los hace distintos?", D.textos.distinto, "textos.distinto", "Lo que usted diría si le preguntan por qué comprarle a usted.", true)
-      + texto("¿Cómo le compran?", D.textos.comprar, "textos.comprar", "El paso a paso desde que le escriben.", true)
-      + texto("Medios de pago", D.textos.pagos, "textos.pagos")
-      + texto("Envíos o domicilios", D.textos.envios, "textos.envios", "Cobertura, tiempos y costo. Si no aplica, déjelo vacío.", true)
-      + texto("Cambios y devoluciones", D.textos.cambios, "textos.cambios", "", true) + '</div>';
-  }
-
-  if(act === "faq"){
-    h += '<h2>Preguntas frecuentes</h2><p class="guia">Entre 3 y 6. Las que contesta todos los días por WhatsApp. '
-      + 'Cada una que quede aquí es un mensaje menos que responder.</p><div class="zona">';
-    D.faq.forEach(function(f, i){
-      h += '<div class="item"><div class="cab"><b>Pregunta '+(i+1)+'</b>'
-        + '<button class="mini" onclick="quitar(\'faq\','+i+')">✕</button></div>'
-        + texto("Pregunta", f.p, "faq."+i+".p")
-        + texto("Respuesta", f.r, "faq."+i+".r", "", true) + '</div>';
-    });
-    h += '<button class="btn" onclick="agregar(\'faq\',{p:\'\',r:\'\'})">＋ Agregar pregunta</button></div>';
-  }
-
-  if(act === "extras"){
-    h += '<h2>Secciones nuevas</h2><p class="guia">La página trae unas secciones fijas: identidad, redes, '
-      + 'catálogo, cómo compra, preguntas y prueba. Si su negocio necesita algo que no cabe en ninguna de esas, '
-      + 'pídalo aquí. Hay cinco espacios.</p>'
-      + '<div class="para"><b>Ejemplos de lo que la gente pide:</b> tabla de tallas · cómo se estampa, paso a paso · '
-      + 'diseños por encargo · el taller por dentro · colaboraciones · dónde nos ha visto la prensa · '
-      + 'política de tirajes agotados.</div><div class="zona">';
-    D.extras.forEach(function(e, k){
-      var lleno = !!e.titulo;
-      h += '<div class="item"><div class="cab"><b>Espacio ' + (k+1) + (lleno ? ' · ' + esc(e.titulo) : ' · vacío') + '</b>'
-        + (lleno ? '<button class="mini" onclick="limpiarExtra('+k+')" title="Vaciar">✕</button>' : '')
-        + '</div>'
-        + texto("¿Cómo se llamaría la sección?", e.titulo, "extras."+k+".titulo", "Ej: Tabla de tallas · Cómo se estampa")
-        + texto("¿Para qué sirve?", e.que, "extras."+k+".que", "Qué quiere que el visitante entienda o haga al verla.")
-        + texto("Contenido", e.texto, "extras."+k+".texto", "Escríbalo como se le ocurra. Nosotros lo ajustamos.", true)
-        + texto("Enlace relacionado", e.link, "extras."+k+".link", "Opcional.")
-        + '<div class="campo"><label>Imágenes de esta sección</label>'
-        + '<input type="file" accept="image/*" multiple onchange="subirFotoExtra(this,'+k+')"></div>';
-      if(e.fotos.length){
-        h += '<div style="display:flex;gap:8px;flex-wrap:wrap">'
-          + e.fotos.map(function(f, i){
-              return '<div style="position:relative"><img src="'+f.img+'" alt="" '
-                + 'style="width:92px;height:64px;object-fit:cover;border-radius:6px">'
-                + '<button class="mini" style="position:absolute;top:0;right:0;background:#181613;border-radius:0 6px 0 6px" '
-                + 'onclick="quitarFotoExtra('+k+','+i+')">✕</button></div>';
-            }).join('')
-          + '</div>';
+  raiz.querySelectorAll('.v-estado[data-est]').forEach(function(g){
+    var k = g.dataset.vk;
+    var item = g.closest('[data-vest]');
+    if(V[k] == null) V[k] = (item && item.getAttribute('data-vest0')) || 'Disponible';
+    function pinta(){
+      g.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.e === V[k]) });
+      if(!item) return;
+      item.classList.toggle('v-agotado', V[k] !== 'Disponible');
+      var cta = item.querySelector('.v-cta');
+      var cat = item.parentNode;
+      if(!cta || !cat) return;
+      if(V[k] === 'Disponible'){
+        cta.className = (cat.getAttribute('data-vok') || 'pedir') + ' v-cta';
+        cta.textContent = cat.getAttribute('data-vokt') || 'Pedir';
+      } else {
+        cta.className = (cat.getAttribute('data-vag') || 'pedir agotado') + ' v-cta';
+        cta.textContent = V[k] === 'Agotado'
+          ? (cat.getAttribute('data-vagt') || 'Agotado')
+          : 'Por encargo';
       }
-      h += '</div>';
+    }
+    g.querySelectorAll('button').forEach(function(b){
+      b.onclick = function(){ V[k] = b.dataset.e; pinta(); vMedir() };
     });
-    h += '<p class="guia">Si necesita más de cinco, escríbalo en la última casilla de «Revisar y enviar» y lo hablamos.</p></div>';
-  }
+    pinta();
+  });
+  raiz.querySelectorAll('.v-estado:not([data-est])').forEach(function(g){
+    var k = g.dataset.vk + 'e';
+    if(V[k] == null) V[k] = 'tengo';
+    var caja = g.parentNode.closest('[data-vk]') || g.closest('[data-vk]');
+    function pintar(){
+      g.querySelectorAll('button').forEach(function(b){
+        b.setAttribute('aria-pressed', b.dataset.e === V[k]);
+      });
+      caja.classList.toggle('apagado', V[k] !== 'tengo');
+    }
+    g.querySelectorAll('button').forEach(function(b){
+      b.onclick = function(){ V[k] = b.dataset.e; pintar(); vMedir() };
+    });
+    pintar();
+  });
+}
 
-  if(act === "enviar"){
-    h += '<h2>Revisar y enviar</h2><p class="guia">Esto es lo que revisamos antes de montar.</p><div class="zona">'
-      + reglas().map(function(r){
-          return '<div class="rev '+(r.ok?'si':'no')+'"><span class="pt"></span><div><b>'+r.t+'</b><span>'+r.d+'</span></div></div>';
+var PL = JSON.parse(document.getElementById('v-plantillas').textContent);
+V.clones = V.clones || []; V.rn = V.rn || 0;
+
+function vInsertar(id, idx, ln){
+  var cont = document.getElementById(id);
+  if(!cont || !PL[id]) return;
+  var html = PL[id].html.replace(/data-vk="([^"]+)"/g, 'data-vk="$1__' + idx + '"');
+  var tmp = document.createElement('div');
+  tmp.innerHTML = html;
+  var nodo = tmp.firstElementChild;
+  if(!nodo) return;
+  nodo.setAttribute('data-vidx', idx);
+  var ge = nodo.querySelector('.v-est-ficha');
+  if(ge){ var nk = ge.dataset.vk.split('__')[0] + '__' + idx; ge.setAttribute('data-vk', nk);
+          nodo.setAttribute('data-vest', nk); nodo.setAttribute('data-vest0', 'Disponible'); }
+  if(CAT && cont === CAT) nodo.setAttribute('data-vlinea', ln == null ? 0 : ln);
+  nodo.style.position = 'relative';
+  var q = document.createElement('button');
+  q.className = 'v-quitar';
+  q.textContent = '✕';
+  q.setAttribute('onclick', 'vQuitar(' + idx + ')');
+  nodo.appendChild(q);
+  cont.appendChild(nodo);
+  vEnlazar(nodo);
+}
+function vAgregar(id){
+  var idx = ++V.rn;
+  var ln = (CAT && document.getElementById(id) === CAT) ? V.tab : null;
+  V.clones.push({id:id, idx:idx, ln:ln});
+  vInsertar(id, idx, ln);
+  vFiltrar();
+  vMedir();
+}
+function vQuitar(idx){
+  var n = document.querySelector('[data-vidx="' + idx + '"]');
+  if(n) n.remove();
+  V.clones = V.clones.filter(function(c){ return c.idx !== idx });
+  Object.keys(V).forEach(function(k){ if(k.indexOf('__' + idx) === k.length - String(idx).length - 2) delete V[k] });
+  vMedir();
+}
+
+var CAT = document.querySelector('[data-vcat]');
+V.lineas = (V.lineas && V.lineas.length) ? V.lineas : [{n:''}];
+V.tab = V.tab || 0;
+
+function vTabs(){
+  if(!CAT) return;
+  var barra = document.getElementById('v-tabs');
+  if(!barra){
+    barra = document.createElement('div');
+    barra.id = 'v-tabs';
+    barra.className = 'v-tabs';
+    CAT.parentNode.insertBefore(barra, CAT);
+  }
+  barra.innerHTML =
+    '<div class="v-tabs-fila">'
+    + V.lineas.map(function(L, i){
+        return '<button type="button" class="v-tab" aria-pressed="' + (i === V.tab) + '" '
+          + 'onclick="vIrTab(' + i + ')">' + (L.n ? L.n.replace(/</g,'') : 'Línea ' + (i+1)) + '</button>';
+      }).join('')
+    + (V.lineas.length < 6
+        ? '<button type="button" class="v-tab v-tab-mas" onclick="vMasLinea()">＋ Otra línea</button>' : '')
+    + '</div>'
+    + '<div class="v-tab-nombre">'
+    + '<span class="v-tab-pista">Nombre de esta pestaña — así la va a ver su cliente</span>'
+    + '<input type="text" id="v-lnombre" value="' + (V.lineas[V.tab].n || '').replace(/"/g,'&quot;') + '" '
+    + 'placeholder="Ej: Camisetas · Relojes · Perfumes" oninput="vNombreLinea(this.value)">'
+    + (V.tab > 0 ? '<button type="button" class="v-tab-quitar" onclick="vQuitarLinea(' + V.tab + ')">Quitar esta pestaña</button>' : '')
+    + '</div>';
+}
+function vNombreLinea(v){
+  V.lineas[V.tab].n = v;
+  document.querySelectorAll('#v-tabs .v-tab')[V.tab].textContent = v || ('Línea ' + (V.tab + 1));
+  vMedir();
+}
+function vIrTab(i){ V.tab = i; vTabs(); vFiltrar() }
+function vMasLinea(){
+  if(V.lineas.length >= 6) return;
+  V.lineas.push({n:''});
+  V.tab = V.lineas.length - 1;
+  vTabs(); vFiltrar();
+  var c = document.getElementById('v-lnombre'); if(c) c.focus();
+  vMedir();
+}
+function vQuitarLinea(i){
+  if(i === 0) return;
+  document.querySelectorAll('[data-vlinea="' + i + '"]').forEach(function(n){
+    var idx = n.getAttribute('data-vidx');
+    if(idx) vQuitar(+idx); else n.remove();
+  });
+  V.lineas.splice(i, 1);
+  document.querySelectorAll('[data-vlinea]').forEach(function(n){
+    var l = +n.getAttribute('data-vlinea');
+    if(l > i) n.setAttribute('data-vlinea', l - 1);
+  });
+  V.clones.forEach(function(c){ if(c.ln > i) c.ln-- });
+  V.tab = 0; vTabs(); vFiltrar(); vMedir();
+}
+function vFiltrar(){
+  if(!CAT) return;
+  Array.prototype.forEach.call(CAT.children, function(n){
+    var l = n.getAttribute('data-vlinea');
+    n.style.display = (l == null || +l === V.tab) ? '' : 'none';
+  });
+}
+function vMarcarOriginales(){
+  if(!CAT) return;
+  Array.prototype.forEach.call(CAT.children, function(n){
+    if(!n.hasAttribute('data-vlinea')) n.setAttribute('data-vlinea', '0');
+  });
+}
+
+function vPintarExtras(){
+  var c = document.getElementById('v-extras');
+  if(!c) return;
+  c.innerHTML = V.extras.map(function(e, i){
+    return '<div class="v-extra">'
+      + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">'
+      + '<span style="font:11px monospace;opacity:.7">SECCIÓN NUEVA ' + (i+1) + '</span>'
+      + '<button onclick="vQuitarExtra(' + i + ')" style="background:none;border:0;color:inherit;cursor:pointer;font-size:16px">✕</button></div>'
+      + '<input class="v-ed" type="text" data-vk="x' + i + 't" placeholder="¿Cómo se llamaría? Ej: Tabla de medidas">'
+      + '<textarea class="v-ed" rows="3" data-vk="x' + i + 'd" placeholder="¿Qué va adentro y para qué sirve?" style="margin-top:6px"></textarea>'
+      + '<input class="v-ed v-chico" type="text" data-vk="x' + i + 'l" placeholder="Enlace relacionado (opcional)">'
+      + '<div class="v-fotos">'
+      + e.fotos.map(function(_, j){
+          return '<div class="v-slot" data-vk="x' + i + 'f' + j + '">'
+            + '<img class="v-img" alt=""><span class="v-lbl">FOTO<br>pulse aquí</span>'
+            + '<input type="file" accept="image/*" class="v-file" data-vk="x' + i + 'f' + j + '"></div>';
         }).join('')
-      + texto("¿Algo más que debamos saber?", D.notas, "notas", "", true)
-      + '<h2 style="margin-top:24px">Cómo se envía</h2>'
-      + '<div class="paso"><b>1. Presione «Enviar la ficha»</b><p>Se le descarga un archivo. Queda en la carpeta Descargas del computador.</p></div>'
-      + '<div class="paso"><b>2. Se abre WhatsApp con el mensaje escrito</b><p>Solo tiene que adjuntar el archivo que se descargó y enviar.</p></div>'
-      + '<div class="paso"><b>Si algo no le funciona</b><p>Escríbanos y lo llenamos juntos por teléfono. No hay problema.</p></div>'
+      + '</div>'
+      + '<button class="v-mas" style="margin-top:10px;color:inherit" onclick="vMasFoto(' + i + ')">＋ Otra foto</button>'
       + '</div>';
+  }).join('');
+  vEnlazar(c);
+}
+function vMasExtra(){ V.extras.push({fotos:[0]}); vPintarExtras() }
+function vQuitarExtra(i){ V.extras.splice(i,1); vPintarExtras() }
+function vMasFoto(i){ V.extras[i].fotos.push(0); vPintarExtras() }
+
+function vNombre(){
+  var base = V.c1 || (document.title || "").split(/[—–|-]/)[0] || V.wa || "mi-negocio";
+  var n = base.toString().trim().toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  return (V.modo === 'panel' ? "modulo-" : "ficha-") + (n || "mi-negocio").slice(0,40) + ".html";
+}
+function vGuardar(){
+  var doc = document.documentElement.cloneNode(true);
+  doc.querySelector("#v-datos").textContent = JSON.stringify(V).replace(/</g, "\\u003c");
+  var ex = doc.querySelector("#v-extras"); if(ex) ex.innerHTML = "";
+  var tb = doc.querySelector("#v-tabs"); if(tb) tb.remove();
+  doc.querySelectorAll("[data-vlinea]").forEach(function(n){
+    n.removeAttribute("data-vlinea"); n.style.display = "";
+  });
+  doc.querySelectorAll("[data-vidx]").forEach(function(n){ n.remove() });
+  doc.querySelectorAll("textarea").forEach(function(t){ t.textContent = "" });
+  doc.querySelectorAll("input").forEach(function(i){ i.removeAttribute("value") });
+  doc.querySelectorAll(".v-img").forEach(function(i){ i.removeAttribute("src") });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["<!DOCTYPE html>\\n" + doc.outerHTML], {type:"text/html"}));
+  a.download = vNombre(); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href) }, 3000);
+  return vNombre();
+}
+/* ─── produce la página lista para publicar ─── */
+function vPublicar(){
+  var d = document.documentElement.cloneNode(true);
+
+  /* fuera la capa de edición */
+  ['#v-css','#v-motor','#v-datos','#v-plantillas','.v-barra','.v-aviso','.v-fin','#v-tabs']
+    .forEach(function(sel){ d.querySelectorAll(sel).forEach(function(n){ n.remove() }) });
+  d.querySelectorAll('.v-quitar, .v-mas, .v-estado').forEach(function(n){ n.remove() });
+
+  /* los textos vuelven a ser textos */
+  d.querySelectorAll('.v-ed').forEach(function(c){
+    var v = (c.value != null ? c.value : c.getAttribute('value')) || c.getAttribute('placeholder') || '';
+    var padre = c.parentNode;
+    c.remove();
+    padre.appendChild(d.ownerDocument.createTextNode(v));
+  });
+
+  /* las fotos quedan puestas */
+  d.querySelectorAll('.v-slot').forEach(function(sl){
+    var k = sl.getAttribute('data-vk');
+    var img = sl.querySelector('.v-img');
+    sl.querySelectorAll('.v-file, .v-lbl').forEach(function(n){ n.remove() });
+    sl.classList.remove('v-slot','lleno');
+    if(V[k] && img){
+      img.className = '';
+      img.setAttribute('src', V[k]);
+      img.setAttribute('loading', 'lazy');
+      img.setAttribute('style', 'width:100%;height:100%;object-fit:cover;display:block');
+      sl.setAttribute('style', 'overflow:hidden');
+    } else if(img){ img.remove() }
+  });
+
+  /* los enlaces vuelven a funcionar */
+  d.querySelectorAll('[data-vhref]').forEach(function(a){
+    var h = a.getAttribute('data-vhref');
+    a.removeAttribute('data-vhref');
+    if(h && h.indexOf('javascript') !== 0){ a.setAttribute('href', h); a.setAttribute('target','_blank'); a.setAttribute('rel','noopener') }
+  });
+
+  /* fichas agotadas y disponibles: el botón ya está pintado, solo cambia la etiqueta */
+  var waBase = 'https://wa.me/';
+  var refWa = document.querySelector('a[href*="wa.me"]');
+  if(refWa) waBase = refWa.getAttribute('href').split('?')[0];
+  d.querySelectorAll('[data-vest]').forEach(function(it){
+    var est = V[it.getAttribute('data-vest')] || 'Disponible';
+    var cta = it.querySelector('.v-cta');
+    if(!cta) return;
+    var nuevo;
+    if(est === 'Disponible'){
+      if(cta.tagName === 'A'){ nuevo = cta } else {
+        nuevo = d.ownerDocument.createElement('a');
+        nuevo.className = cta.className;
+        nuevo.textContent = cta.textContent;
+        cta.parentNode.replaceChild(nuevo, cta);
+      }
+      nuevo.setAttribute('href', waBase);
+      nuevo.setAttribute('target', '_blank');
+      nuevo.setAttribute('rel', 'noopener');
+    } else {
+      if(cta.tagName !== 'A'){ nuevo = cta } else {
+        nuevo = d.ownerDocument.createElement('span');
+        nuevo.className = cta.className;
+        nuevo.textContent = cta.textContent;
+        cta.parentNode.replaceChild(nuevo, cta);
+      }
+      nuevo.removeAttribute('href');
+    }
+    nuevo.classList.remove('v-cta');
+  });
+  d.querySelectorAll('[data-vok],[data-vokt],[data-vag],[data-vagt]').forEach(function(n){
+    ['data-vok','data-vokt','data-vag','data-vagt'].forEach(function(a){ n.removeAttribute(a) });
+  });
+  d.querySelectorAll('[data-vest],[data-vest0]').forEach(function(n){
+    n.removeAttribute('data-vest'); n.removeAttribute('data-vest0'); n.classList.remove('v-agotado');
+  });
+
+  /* los clips llevan al post */
+  d.querySelectorAll('[data-vclip]').forEach(function(c){
+    var k = c.getAttribute('data-vclip');
+    var url = V[k + 'l'];
+    var etiqueta = (c.querySelector('b') ? c.querySelector('b').textContent : 'Ver publicación');
+    c.removeAttribute('data-vclip');
+    c.innerHTML = url
+      ? '<a href="' + url.replace(/"/g,'') + '" target="_blank" rel="noopener" '
+        + 'style="display:grid;place-items:center;width:100%;height:100%;text-decoration:none;color:inherit;font:inherit">'
+        + etiqueta + '</a>'
+      : etiqueta;
+  });
+
+  /* cada ficha manda su propio mensaje de WhatsApp */
+  var cat = d.querySelector('[data-vcat]');
+  if(cat){
+    Array.prototype.forEach.call(cat.children, function(it){
+      var tit = it.querySelector('h3');
+      var a = it.querySelector('a[href*="wa.me"]');
+      if(tit && a){
+        var base = a.getAttribute('href').split('?')[0];
+        a.setAttribute('href', base + '?text=' + encodeURIComponent('Hola, me interesa ' + tit.textContent.trim() + '. ¿Sigue disponible?'));
+      }
+    });
   }
 
-  document.getElementById('hoja').innerHTML = h;
-}
+  /* pestañas de verdad en la página publicada */
+  if(cat && V.lineas.length > 1){
+    var barra = document.createElement('div');
+    barra.className = 'pestanas';
+    barra.innerHTML = V.lineas.map(function(L, i){
+      return '<button type="button" data-l="' + i + '" aria-pressed="' + (i===0) + '">'
+        + (L.n || ('Línea ' + (i+1))) + '</button>';
+    }).join('');
+    cat.parentNode.insertBefore(barra, cat);
+    var est = document.createElement('style');
+    est.textContent = '.pestanas{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}'
+      + '.pestanas button{background:rgba(0,0,0,.05);border:1px solid rgba(0,0,0,.15);border-radius:999px;'
+      + 'padding:9px 18px;font:inherit;font-size:14.5px;cursor:pointer;color:inherit;opacity:.62;'
+      + 'transition:opacity .15s ease,background .15s ease}'
+      + '.pestanas button:hover{opacity:.85}'
+      + '.pestanas button[aria-pressed="true"]{background:rgba(0,0,0,.1);border-color:rgba(0,0,0,.3);'
+      + 'opacity:1;font-weight:700}';
+    d.querySelector('head').appendChild(est);
+    var js = document.createElement('script');
+    js.textContent = '(function(){var c=document.querySelector("[data-vcat]");'
+      + 'var bs=document.querySelectorAll(".pestanas button");'
+      + 'function ir(l){bs.forEach(function(b){b.setAttribute("aria-pressed", b.dataset.l===String(l))});'
+      + 'Array.prototype.forEach.call(c.children,function(n){var x=n.getAttribute("data-linea");'
+      + 'n.style.display=(x==null||+x===l)?"":"none"})}'
+      + 'bs.forEach(function(b){b.addEventListener("click",function(){ir(+b.dataset.l)})});ir(0)})();';
+    d.querySelector('body').appendChild(js);
+    Array.prototype.forEach.call(cat.children, function(n){
+      var l = n.getAttribute('data-vlinea');
+      if(l != null) n.setAttribute('data-linea', l);
+    });
+  }
 
-function agregarLink(){
-  var v = document.getElementById('nuevoLink').value.trim();
-  if(!v) return;
-  D.videos.push({link: v, txt: "", archivo: ""});
-  pintar();
-}
-function limpiarExtra(k){ D.extras[k] = {titulo:"", que:"", texto:"", link:"", fotos:[]}; pintar() }
-function agregar(l, v){ D[l].push(JSON.parse(JSON.stringify(v))); pintar() }
-function quitar(l, i){ D[l].splice(i,1); pintar() }
-function mover(l, i, d){ var a=D[l], j=i+d; if(j<0||j>=a.length) return; var t=a[i]; a[i]=a[j]; a[j]=t; pintar() }
+  d.querySelectorAll('[data-vlinea]').forEach(function(n){ n.removeAttribute('data-vlinea'); n.style.display='' });
+  d.querySelectorAll('[data-vidx],[data-vk],[data-vrep]').forEach(function(n){
+    n.removeAttribute('data-vidx'); n.removeAttribute('data-vk'); n.removeAttribute('data-vrep');
+  });
 
-/* ─────────── revisión ─────────── */
-function reglas(){
-  var tel = String(D.negocio.whatsapp||"").replace(/\D/g,"");
-  var faq = D.faq.filter(function(f){ return f.p && f.r }).length;
-  var conNombre = D.productos.filter(function(p){ return p.nombre }).length;
-  var sinPrecio = D.productos.filter(function(p){ return p.nombre && !p.precio }).length;
-  var redes = ["instagram","tiktok","facebook","youtube"].filter(function(k){ return D.enlaces[k] }).length;
-  var m = pesoTotal();
-  var conLocal = D.negocio.tipo.indexOf("No tengo local") !== 0;
-  return [
-   {ok: !!(D.negocio.nombre && D.negocio.oficio), t:"El nombre y el oficio están puestos", d:"Sin eso no arranca nada."},
-   {ok: tel.length === 12 && tel.indexOf("57") === 0, t:"El WhatsApp está bien escrito",
-    d:"Debe empezar por 57 y tener 12 dígitos. Ahora tiene "+tel.length+"."},
-   {ok: D.fotos.length >= 4, t:"Al menos 4 fotos", d:"Tiene "+D.fotos.length+". Con menos, la página se ve sin terminar."},
-   {ok: conNombre >= 3, t:"Al menos 3 productos o servicios", d:"Tiene "+conNombre+"."},
-   {ok: sinPrecio === 0, t:"Todos los productos tienen precio",
-    d: sinPrecio ? "Faltan "+sinPrecio+". Puede decir «consultar», pero no puede quedar vacío." : "Puede decir «consultar»."},
-   {ok: faq >= 3 && faq <= 6, t:"Entre 3 y 6 preguntas frecuentes", d:"Tiene "+faq+"."},
-   {ok: !!(D.textos.quienes && D.textos.distinto), t:"Los dos textos principales están escritos", d:"Quiénes son y qué los hace distintos."},
-   {ok: redes >= 1, t:"Al menos una red enlazada", d:"Tiene "+redes+" de 4. Las vacías salen marcadas como pendientes."},
-   {ok: conLocal ? !!D.enlaces.google : true, t: conLocal ? "La ficha de Google está enlazada" : "Ficha de Google (no aplica sin local)",
-    d: conLocal ? "Es la puerta principal para un negocio con local. Si no la tiene, se la abrimos." : "Se puede abrir igual, para un área de cobertura."},
-   {ok: D.fotos.filter(function(f){ return f.uso === "Producto" }).length >= 3,
-    t:"Al menos 3 fotos de producto",
-    d:"Tiene "+D.fotos.filter(function(f){ return f.uso === "Producto" }).length+". Son las que van en el catálogo."},
-   {ok: conLocal ? true : !!(D.textos.envios && D.textos.pagos && D.textos.cambios),
-    t: conLocal ? "Envíos, pagos y cambios (no obligatorio con local)" : "Envíos, pagos y cambios están escritos",
-    d: conLocal ? "Si hace domicilios, llénelos igual." : "Sin local, es lo que baja la desconfianza. Los tres son obligatorios."},
-   {ok: m < 20, t:"El archivo pesa menos de 20 MB", d:"Va en "+m.toFixed(1)+" MB. Si se pasa, quite un video o mándelo por enlace."}
-  ];
-}
-
-/* ─────────── guardar: un solo archivo, con todo adentro ─────────── */
-function nombreArchivo(){
-  var n = (D.negocio.nombre || "mi-negocio").toLowerCase().normalize("NFD")
-    .replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-  return "ficha-" + (n || "mi-negocio") + ".html";
-}
-function bajar(n, c, t){
-  var a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([c], {type:t}));
-  a.download = n; a.click();
+  var nombre = vNombre().replace(/^modulo-/, '').replace(/^ficha-/, '');
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + d.outerHTML], {type:'text/html'}));
+  a.download = nombre; a.click();
   setTimeout(function(){ URL.revokeObjectURL(a.href) }, 3000);
 }
-function guardar(){
-  var doc = document.documentElement.cloneNode(true);
-  doc.querySelector("#datos").textContent = JSON.stringify(D).replace(/</g, "\\u003c");
-  bajar(nombreArchivo(), "<!DOCTYPE html>\n" + doc.outerHTML, "text/html");
-  return nombreArchivo();
-}
-function enviar(){
-  var malas = reglas().filter(function(r){ return !r.ok });
-  if(malas.length && !confirm("Quedan " + malas.length + " cosas por revisar. ¿Enviar de todas formas?")){
-    act = "enviar"; pintar(); return;
+
+function vEnviar(){
+  var tel = String(V.wa || "").replace(/\\D/g, "");
+  if(tel.length !== 12 || tel.indexOf("57") !== 0){
+    if(!confirm("El WhatsApp no parece completo (debe ser 573001234567). ¿Enviar de todas formas?")) return;
   }
-  var arch = guardar();
-  var m = "Buenas, le mando la ficha de " + (D.negocio.nombre || "mi negocio") + ".\n\n"
-        + "Adjunto: " + D.fotos.length + " fotos, " + D.videos.length + " videos y "
-        + D.productos.filter(function(p){ return p.nombre }).length + " productos.\n"
-        + (D.extras.filter(function(e){ return e.titulo }).length
-            ? "Pedí " + D.extras.filter(function(e){ return e.titulo }).length + " sección(es) nueva(s): "
-              + D.extras.filter(function(e){ return e.titulo }).map(function(e){ return e.titulo }).join(", ") + ".\n"
-            : "")
-        + "\n"
-        + "El archivo se llama " + arch + " y se me acabó de descargar. Quedo pendiente.";
-  window.open("https://wa.me/" + WA_VITRINA + "?text=" + encodeURIComponent(m), "_blank");
+  var arch = vGuardar();
+  var pendientes = Object.keys(V).filter(function(k){ return /e$/.test(k) && V[k] === 'abrir' }).length;
+  var m = "Buenas, le mando la ficha de mi página.\\n\\n"
+    + (pendientes ? "Hay " + pendientes + " cosa(s) que quiero que me abran.\\n" : "")
+    + (V.extras.length ? "Pido " + V.extras.length + " sección(es) nueva(s).\\n" : "")
+    + "\\nEl archivo se llama " + arch + " y se me acabó de descargar. Se lo adjunto aquí.";
+  window.open("https://wa.me/" + WAV + "?text=" + encodeURIComponent(m), "_blank");
 }
 
-function nav(){
-  document.getElementById('nav').innerHTML = SEC.map(function(s){
-    return '<div class="'+(act===s.id?'act ':'')+(s.listo()?'listo':'')+'" onclick="act=\''+s.id+'\';pintar()">'
-      + '<span class="pt"></span>' + s.nom + '</div>';
-  }).join('');
+vEnlazar(document);
+vMarcarOriginales();
+V.clones.forEach(function(c){ vInsertar(c.id, c.idx, c.ln) });
+vTabs();
+vFiltrar();
+vPintarExtras();
+vMedir();
+</script><div class="v-fin"><h3>Secciones nuevas</h3><p style="opacity:.8">¿Su negocio necesita algo que no aparece arriba? Pídalo aquí: nombre, para qué sirve, y sus fotos.</p><div id="v-extras" style="margin-top:14px"></div><button class="v-mas" onclick="vMasExtra()" style="color:#E8E0D6">＋ Pedir una sección nueva</button><h3 style="margin-top:24px">¿Algo más que debamos saber?</h3><textarea data-vk="notas" rows="3" placeholder="Cualquier cosa: una fecha, una manía, algo que no quiere que aparezca."></textarea><h3 style="margin-top:24px">Cuando termine</h3><ol><li>Pulse <b>Enviar la ficha</b> arriba.</li><li>Se le descarga un archivo a la carpeta <b>Descargas</b>.</li><li>Se abre WhatsApp con el mensaje escrito: <b>adjunte ese archivo con el clip</b>.</li></ol><p style="margin-top:14px;opacity:.8">Si algo no le funciona, escríbanos y la llenamos juntos por teléfono.</p></div><script type="application/json" id="v-datos">{"wa":"","extras":[],"clones":[],"rn":0,"modo":"ficha"}</script><script type="application/json" id="v-plantillas">{"vrep1":{"html":"\u003cdetails>\u003csummary>\u003cinput class=\"v-ed\" data-vk=\"c24\" placeholder=\"¿Hacen diseños por encargo?\" type=\"text\">\u003c/summary>\u003cp>\u003ctextarea class=\"v-ed\" data-vk=\"c29\" placeholder=\"Sí, desde 10 unidades. Escríbanos con la idea y le cotizamos el tiraje.\" rows=\"3\">\u003c/textarea>\u003c/p>\u003c/details>","et":"pregunta"},"vrep2":{"html":"\u003cdiv class=\"captura v-slot\" data-vk=\"c18\">\u003cimg class=\"v-img\" alt=\"\">\u003cspan class=\"v-lbl\">CAPTURAcliente\u003c/span>\u003cinput type=\"file\" accept=\"image/*\" class=\"v-file\" data-vk=\"c18\">\u003c/div>","et":"foto de cliente"},"vrep3":{"html":"\u003cdiv class=\"tienda\" data-vk=\"c15\">\u003cb>Rastrear pedido\u003c/b>\u003cdiv class=\"v-estado\" data-vk=\"c15\">\u003cbutton type=\"button\" data-e=\"tengo\">La tengo\u003c/button>\u003cbutton type=\"button\" data-e=\"no\">No la tengo\u003c/button>\u003cbutton type=\"button\" data-e=\"abrir\">Quiero abrirla\u003c/button>\u003c/div>\u003cdiv class=\"v-cuerpo\">\u003cinput class=\"v-ed v-chico\" type=\"text\" data-vk=\"c15u\" placeholder=\"Con su número de guía\">\u003cinput class=\"v-ed v-chico\" type=\"text\" data-vk=\"c15l\" placeholder=\"https://…\">\u003c/div>\u003c/div>","et":"tienda"},"vrep4":{"html":"\u003cli>\u003cinput class=\"v-ed\" data-vk=\"c33\" placeholder=\"Se envía guía de rastreo por WhatsApp\" type=\"text\">\u003c/li>","et":"renglón"},"vrep5":{"html":"\u003cli>\u003cinput class=\"v-ed\" data-vk=\"c36\" placeholder=\"Nunca pedimos datos de la tarjeta por chat\" type=\"text\">\u003c/li>","et":"renglón"}}</script><script id="v-motor">
+var V = JSON.parse(document.getElementById('v-datos').textContent);
+var WAV = "573192493401";
+
+function vSet(k, val){ V[k] = val; vMedir() }
+function vMedir(){
+  var m = new Blob([JSON.stringify(V)]).size / 1048576;
+  var e = document.getElementById('v-peso');
+  if(e){ e.textContent = m.toFixed(1) + " MB"; e.style.color = m > 20 ? "#E8A79B" : "" }
 }
-function pintar(){ nav(); pagina(); medir() }
-pintar();
-</script>
-</body>
-</html>
+
+function vComprimir(f, listo){
+  var img = new Image();
+  img.onload = function(){
+    var max = 1600, r = Math.min(1, max / Math.max(img.width, img.height));
+    var c = document.createElement("canvas");
+    c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    listo(c.toDataURL("image/webp", 0.82));
+  };
+  img.src = URL.createObjectURL(f);
+}
+
+function vEnlazar(raiz){
+  raiz.querySelectorAll('.v-ed').forEach(function(c){
+    var k = c.dataset.vk; if(!k) return;
+    if(V[k] != null) c.value = V[k];
+    c.oninput = function(){ vSet(k, this.value) };
+  });
+  raiz.querySelectorAll('.v-file').forEach(function(inp){
+    var k = inp.dataset.vk;
+    var slot = inp.closest('.v-slot');
+    if(V[k]){ slot.querySelector('.v-img').src = V[k]; slot.classList.add('lleno') }
+    inp.onchange = function(){
+      var f = this.files[0]; if(!f) return;
+      vComprimir(f, function(d){
+        V[k] = d;
+        slot.querySelector('.v-img').src = d;
+        slot.classList.add('lleno');
+        vMedir();
+      });
+    };
+  });
+  raiz.querySelectorAll('.v-estado[data-est]').forEach(function(g){
+    var k = g.dataset.vk;
+    var item = g.closest('[data-vest]');
+    if(V[k] == null) V[k] = (item && item.getAttribute('data-vest0')) || 'Disponible';
+    function pinta(){
+      g.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.e === V[k]) });
+      if(!item) return;
+      item.classList.toggle('v-agotado', V[k] !== 'Disponible');
+      var cta = item.querySelector('.v-cta');
+      var cat = item.parentNode;
+      if(!cta || !cat) return;
+      if(V[k] === 'Disponible'){
+        cta.className = (cat.getAttribute('data-vok') || 'pedir') + ' v-cta';
+        cta.textContent = cat.getAttribute('data-vokt') || 'Pedir';
+      } else {
+        cta.className = (cat.getAttribute('data-vag') || 'pedir agotado') + ' v-cta';
+        cta.textContent = V[k] === 'Agotado'
+          ? (cat.getAttribute('data-vagt') || 'Agotado')
+          : 'Por encargo';
+      }
+    }
+    g.querySelectorAll('button').forEach(function(b){
+      b.onclick = function(){ V[k] = b.dataset.e; pinta(); vMedir() };
+    });
+    pinta();
+  });
+  raiz.querySelectorAll('.v-estado:not([data-est])').forEach(function(g){
+    var k = g.dataset.vk + 'e';
+    if(V[k] == null) V[k] = 'tengo';
+    var caja = g.parentNode.closest('[data-vk]') || g.closest('[data-vk]');
+    function pintar(){
+      g.querySelectorAll('button').forEach(function(b){
+        b.setAttribute('aria-pressed', b.dataset.e === V[k]);
+      });
+      caja.classList.toggle('apagado', V[k] !== 'tengo');
+    }
+    g.querySelectorAll('button').forEach(function(b){
+      b.onclick = function(){ V[k] = b.dataset.e; pintar(); vMedir() };
+    });
+    pintar();
+  });
+}
+
+var PL = JSON.parse(document.getElementById('v-plantillas').textContent);
+V.clones = V.clones || []; V.rn = V.rn || 0;
+
+function vInsertar(id, idx, ln){
+  var cont = document.getElementById(id);
+  if(!cont || !PL[id]) return;
+  var html = PL[id].html.replace(/data-vk="([^"]+)"/g, 'data-vk="$1__' + idx + '"');
+  var tmp = document.createElement('div');
+  tmp.innerHTML = html;
+  var nodo = tmp.firstElementChild;
+  if(!nodo) return;
+  nodo.setAttribute('data-vidx', idx);
+  var ge = nodo.querySelector('.v-est-ficha');
+  if(ge){ var nk = ge.dataset.vk.split('__')[0] + '__' + idx; ge.setAttribute('data-vk', nk);
+          nodo.setAttribute('data-vest', nk); nodo.setAttribute('data-vest0', 'Disponible'); }
+  if(CAT && cont === CAT) nodo.setAttribute('data-vlinea', ln == null ? 0 : ln);
+  nodo.style.position = 'relative';
+  var q = document.createElement('button');
+  q.className = 'v-quitar';
+  q.textContent = '✕';
+  q.setAttribute('onclick', 'vQuitar(' + idx + ')');
+  nodo.appendChild(q);
+  cont.appendChild(nodo);
+  vEnlazar(nodo);
+}
+function vAgregar(id){
+  var idx = ++V.rn;
+  var ln = (CAT && document.getElementById(id) === CAT) ? V.tab : null;
+  V.clones.push({id:id, idx:idx, ln:ln});
+  vInsertar(id, idx, ln);
+  vFiltrar();
+  vMedir();
+}
+function vQuitar(idx){
+  var n = document.querySelector('[data-vidx="' + idx + '"]');
+  if(n) n.remove();
+  V.clones = V.clones.filter(function(c){ return c.idx !== idx });
+  Object.keys(V).forEach(function(k){ if(k.indexOf('__' + idx) === k.length - String(idx).length - 2) delete V[k] });
+  vMedir();
+}
+
+var CAT = document.querySelector('[data-vcat]');
+V.lineas = (V.lineas && V.lineas.length) ? V.lineas : [{n:''}];
+V.tab = V.tab || 0;
+
+function vTabs(){
+  if(!CAT) return;
+  var barra = document.getElementById('v-tabs');
+  if(!barra){
+    barra = document.createElement('div');
+    barra.id = 'v-tabs';
+    barra.className = 'v-tabs';
+    CAT.parentNode.insertBefore(barra, CAT);
+  }
+  barra.innerHTML =
+    '<div class="v-tabs-fila">'
+    + V.lineas.map(function(L, i){
+        return '<button type="button" class="v-tab" aria-pressed="' + (i === V.tab) + '" '
+          + 'onclick="vIrTab(' + i + ')">' + (L.n ? L.n.replace(/</g,'') : 'Línea ' + (i+1)) + '</button>';
+      }).join('')
+    + (V.lineas.length < 6
+        ? '<button type="button" class="v-tab v-tab-mas" onclick="vMasLinea()">＋ Otra línea</button>' : '')
+    + '</div>'
+    + '<div class="v-tab-nombre">'
+    + '<span class="v-tab-pista">Nombre de esta pestaña — así la va a ver su cliente</span>'
+    + '<input type="text" id="v-lnombre" value="' + (V.lineas[V.tab].n || '').replace(/"/g,'&quot;') + '" '
+    + 'placeholder="Ej: Camisetas · Relojes · Perfumes" oninput="vNombreLinea(this.value)">'
+    + (V.tab > 0 ? '<button type="button" class="v-tab-quitar" onclick="vQuitarLinea(' + V.tab + ')">Quitar esta pestaña</button>' : '')
+    + '</div>';
+}
+function vNombreLinea(v){
+  V.lineas[V.tab].n = v;
+  document.querySelectorAll('#v-tabs .v-tab')[V.tab].textContent = v || ('Línea ' + (V.tab + 1));
+  vMedir();
+}
+function vIrTab(i){ V.tab = i; vTabs(); vFiltrar() }
+function vMasLinea(){
+  if(V.lineas.length >= 6) return;
+  V.lineas.push({n:''});
+  V.tab = V.lineas.length - 1;
+  vTabs(); vFiltrar();
+  var c = document.getElementById('v-lnombre'); if(c) c.focus();
+  vMedir();
+}
+function vQuitarLinea(i){
+  if(i === 0) return;
+  document.querySelectorAll('[data-vlinea="' + i + '"]').forEach(function(n){
+    var idx = n.getAttribute('data-vidx');
+    if(idx) vQuitar(+idx); else n.remove();
+  });
+  V.lineas.splice(i, 1);
+  document.querySelectorAll('[data-vlinea]').forEach(function(n){
+    var l = +n.getAttribute('data-vlinea');
+    if(l > i) n.setAttribute('data-vlinea', l - 1);
+  });
+  V.clones.forEach(function(c){ if(c.ln > i) c.ln-- });
+  V.tab = 0; vTabs(); vFiltrar(); vMedir();
+}
+function vFiltrar(){
+  if(!CAT) return;
+  Array.prototype.forEach.call(CAT.children, function(n){
+    var l = n.getAttribute('data-vlinea');
+    n.style.display = (l == null || +l === V.tab) ? '' : 'none';
+  });
+}
+function vMarcarOriginales(){
+  if(!CAT) return;
+  Array.prototype.forEach.call(CAT.children, function(n){
+    if(!n.hasAttribute('data-vlinea')) n.setAttribute('data-vlinea', '0');
+  });
+}
+
+function vPintarExtras(){
+  var c = document.getElementById('v-extras');
+  if(!c) return;
+  c.innerHTML = V.extras.map(function(e, i){
+    return '<div class="v-extra">'
+      + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">'
+      + '<span style="font:11px monospace;opacity:.7">SECCIÓN NUEVA ' + (i+1) + '</span>'
+      + '<button onclick="vQuitarExtra(' + i + ')" style="background:none;border:0;color:inherit;cursor:pointer;font-size:16px">✕</button></div>'
+      + '<input class="v-ed" type="text" data-vk="x' + i + 't" placeholder="¿Cómo se llamaría? Ej: Tabla de medidas">'
+      + '<textarea class="v-ed" rows="3" data-vk="x' + i + 'd" placeholder="¿Qué va adentro y para qué sirve?" style="margin-top:6px"></textarea>'
+      + '<input class="v-ed v-chico" type="text" data-vk="x' + i + 'l" placeholder="Enlace relacionado (opcional)">'
+      + '<div class="v-fotos">'
+      + e.fotos.map(function(_, j){
+          return '<div class="v-slot" data-vk="x' + i + 'f' + j + '">'
+            + '<img class="v-img" alt=""><span class="v-lbl">FOTO<br>pulse aquí</span>'
+            + '<input type="file" accept="image/*" class="v-file" data-vk="x' + i + 'f' + j + '"></div>';
+        }).join('')
+      + '</div>'
+      + '<button class="v-mas" style="margin-top:10px;color:inherit" onclick="vMasFoto(' + i + ')">＋ Otra foto</button>'
+      + '</div>';
+  }).join('');
+  vEnlazar(c);
+}
+function vMasExtra(){ V.extras.push({fotos:[0]}); vPintarExtras() }
+function vQuitarExtra(i){ V.extras.splice(i,1); vPintarExtras() }
+function vMasFoto(i){ V.extras[i].fotos.push(0); vPintarExtras() }
+
+function vNombre(){
+  var base = V.c1 || (document.title || "").split(/[—–|-]/)[0] || V.wa || "mi-negocio";
+  var n = base.toString().trim().toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  return (V.modo === 'panel' ? "modulo-" : "ficha-") + (n || "mi-negocio").slice(0,40) + ".html";
+}
+function vGuardar(){
+  var doc = document.documentElement.cloneNode(true);
+  doc.querySelector("#v-datos").textContent = JSON.stringify(V).replace(/</g, "\\u003c");
+  var ex = doc.querySelector("#v-extras"); if(ex) ex.innerHTML = "";
+  var tb = doc.querySelector("#v-tabs"); if(tb) tb.remove();
+  doc.querySelectorAll("[data-vlinea]").forEach(function(n){
+    n.removeAttribute("data-vlinea"); n.style.display = "";
+  });
+  doc.querySelectorAll("[data-vidx]").forEach(function(n){ n.remove() });
+  doc.querySelectorAll("textarea").forEach(function(t){ t.textContent = "" });
+  doc.querySelectorAll("input").forEach(function(i){ i.removeAttribute("value") });
+  doc.querySelectorAll(".v-img").forEach(function(i){ i.removeAttribute("src") });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["<!DOCTYPE html>\\n" + doc.outerHTML], {type:"text/html"}));
+  a.download = vNombre(); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href) }, 3000);
+  return vNombre();
+}
+/* ─── produce la página lista para publicar ─── */
+function vPublicar(){
+  var d = document.documentElement.cloneNode(true);
+
+  /* fuera la capa de edición */
+  ['#v-css','#v-motor','#v-datos','#v-plantillas','.v-barra','.v-aviso','.v-fin','#v-tabs']
+    .forEach(function(sel){ d.querySelectorAll(sel).forEach(function(n){ n.remove() }) });
+  d.querySelectorAll('.v-quitar, .v-mas, .v-estado').forEach(function(n){ n.remove() });
+
+  /* los textos vuelven a ser textos */
+  d.querySelectorAll('.v-ed').forEach(function(c){
+    var v = (c.value != null ? c.value : c.getAttribute('value')) || c.getAttribute('placeholder') || '';
+    var padre = c.parentNode;
+    c.remove();
+    padre.appendChild(d.ownerDocument.createTextNode(v));
+  });
+
+  /* las fotos quedan puestas */
+  d.querySelectorAll('.v-slot').forEach(function(sl){
+    var k = sl.getAttribute('data-vk');
+    var img = sl.querySelector('.v-img');
+    sl.querySelectorAll('.v-file, .v-lbl').forEach(function(n){ n.remove() });
+    sl.classList.remove('v-slot','lleno');
+    if(V[k] && img){
+      img.className = '';
+      img.setAttribute('src', V[k]);
+      img.setAttribute('loading', 'lazy');
+      img.setAttribute('style', 'width:100%;height:100%;object-fit:cover;display:block');
+      sl.setAttribute('style', 'overflow:hidden');
+    } else if(img){ img.remove() }
+  });
+
+  /* los enlaces vuelven a funcionar */
+  d.querySelectorAll('[data-vhref]').forEach(function(a){
+    var h = a.getAttribute('data-vhref');
+    a.removeAttribute('data-vhref');
+    if(h && h.indexOf('javascript') !== 0){ a.setAttribute('href', h); a.setAttribute('target','_blank'); a.setAttribute('rel','noopener') }
+  });
+
+  /* fichas agotadas y disponibles: el botón ya está pintado, solo cambia la etiqueta */
+  var waBase = 'https://wa.me/';
+  var refWa = document.querySelector('a[href*="wa.me"]');
+  if(refWa) waBase = refWa.getAttribute('href').split('?')[0];
+  d.querySelectorAll('[data-vest]').forEach(function(it){
+    var est = V[it.getAttribute('data-vest')] || 'Disponible';
+    var cta = it.querySelector('.v-cta');
+    if(!cta) return;
+    var nuevo;
+    if(est === 'Disponible'){
+      if(cta.tagName === 'A'){ nuevo = cta } else {
+        nuevo = d.ownerDocument.createElement('a');
+        nuevo.className = cta.className;
+        nuevo.textContent = cta.textContent;
+        cta.parentNode.replaceChild(nuevo, cta);
+      }
+      nuevo.setAttribute('href', waBase);
+      nuevo.setAttribute('target', '_blank');
+      nuevo.setAttribute('rel', 'noopener');
+    } else {
+      if(cta.tagName !== 'A'){ nuevo = cta } else {
+        nuevo = d.ownerDocument.createElement('span');
+        nuevo.className = cta.className;
+        nuevo.textContent = cta.textContent;
+        cta.parentNode.replaceChild(nuevo, cta);
+      }
+      nuevo.removeAttribute('href');
+    }
+    nuevo.classList.remove('v-cta');
+  });
+  d.querySelectorAll('[data-vok],[data-vokt],[data-vag],[data-vagt]').forEach(function(n){
+    ['data-vok','data-vokt','data-vag','data-vagt'].forEach(function(a){ n.removeAttribute(a) });
+  });
+  d.querySelectorAll('[data-vest],[data-vest0]').forEach(function(n){
+    n.removeAttribute('data-vest'); n.removeAttribute('data-vest0'); n.classList.remove('v-agotado');
+  });
+
+  /* los clips llevan al post */
+  d.querySelectorAll('[data-vclip]').forEach(function(c){
+    var k = c.getAttribute('data-vclip');
+    var url = V[k + 'l'];
+    var etiqueta = (c.querySelector('b') ? c.querySelector('b').textContent : 'Ver publicación');
+    c.removeAttribute('data-vclip');
+    c.innerHTML = url
+      ? '<a href="' + url.replace(/"/g,'') + '" target="_blank" rel="noopener" '
+        + 'style="display:grid;place-items:center;width:100%;height:100%;text-decoration:none;color:inherit;font:inherit">'
+        + etiqueta + '</a>'
+      : etiqueta;
+  });
+
+  /* cada ficha manda su propio mensaje de WhatsApp */
+  var cat = d.querySelector('[data-vcat]');
+  if(cat){
+    Array.prototype.forEach.call(cat.children, function(it){
+      var tit = it.querySelector('h3');
+      var a = it.querySelector('a[href*="wa.me"]');
+      if(tit && a){
+        var base = a.getAttribute('href').split('?')[0];
+        a.setAttribute('href', base + '?text=' + encodeURIComponent('Hola, me interesa ' + tit.textContent.trim() + '. ¿Sigue disponible?'));
+      }
+    });
+  }
+
+  /* pestañas de verdad en la página publicada */
+  if(cat && V.lineas.length > 1){
+    var barra = document.createElement('div');
+    barra.className = 'pestanas';
+    barra.innerHTML = V.lineas.map(function(L, i){
+      return '<button type="button" data-l="' + i + '" aria-pressed="' + (i===0) + '">'
+        + (L.n || ('Línea ' + (i+1))) + '</button>';
+    }).join('');
+    cat.parentNode.insertBefore(barra, cat);
+    var est = document.createElement('style');
+    est.textContent = '.pestanas{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}'
+      + '.pestanas button{background:rgba(0,0,0,.05);border:1px solid rgba(0,0,0,.15);border-radius:999px;'
+      + 'padding:9px 18px;font:inherit;font-size:14.5px;cursor:pointer;color:inherit;opacity:.62;'
+      + 'transition:opacity .15s ease,background .15s ease}'
+      + '.pestanas button:hover{opacity:.85}'
+      + '.pestanas button[aria-pressed="true"]{background:rgba(0,0,0,.1);border-color:rgba(0,0,0,.3);'
+      + 'opacity:1;font-weight:700}';
+    d.querySelector('head').appendChild(est);
+    var js = document.createElement('script');
+    js.textContent = '(function(){var c=document.querySelector("[data-vcat]");'
+      + 'var bs=document.querySelectorAll(".pestanas button");'
+      + 'function ir(l){bs.forEach(function(b){b.setAttribute("aria-pressed", b.dataset.l===String(l))});'
+      + 'Array.prototype.forEach.call(c.children,function(n){var x=n.getAttribute("data-linea");'
+      + 'n.style.display=(x==null||+x===l)?"":"none"})}'
+      + 'bs.forEach(function(b){b.addEventListener("click",function(){ir(+b.dataset.l)})});ir(0)})();';
+    d.querySelector('body').appendChild(js);
+    Array.prototype.forEach.call(cat.children, function(n){
+      var l = n.getAttribute('data-vlinea');
+      if(l != null) n.setAttribute('data-linea', l);
+    });
+  }
+
+  d.querySelectorAll('[data-vlinea]').forEach(function(n){ n.removeAttribute('data-vlinea'); n.style.display='' });
+  d.querySelectorAll('[data-vidx],[data-vk],[data-vrep]').forEach(function(n){
+    n.removeAttribute('data-vidx'); n.removeAttribute('data-vk'); n.removeAttribute('data-vrep');
+  });
+
+  var nombre = vNombre().replace(/^modulo-/, '').replace(/^ficha-/, '');
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + d.outerHTML], {type:'text/html'}));
+  a.download = nombre; a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href) }, 3000);
+}
+
+function vEnviar(){
+  var tel = String(V.wa || "").replace(/\\D/g, "");
+  if(tel.length !== 12 || tel.indexOf("57") !== 0){
+    if(!confirm("El WhatsApp no parece completo (debe ser 573001234567). ¿Enviar de todas formas?")) return;
+  }
+  var arch = vGuardar();
+  var pendientes = Object.keys(V).filter(function(k){ return /e$/.test(k) && V[k] === 'abrir' }).length;
+  var m = "Buenas, le mando la ficha de mi página.\\n\\n"
+    + (pendientes ? "Hay " + pendientes + " cosa(s) que quiero que me abran.\\n" : "")
+    + (V.extras.length ? "Pido " + V.extras.length + " sección(es) nueva(s).\\n" : "")
+    + "\\nEl archivo se llama " + arch + " y se me acabó de descargar. Se lo adjunto aquí.";
+  window.open("https://wa.me/" + WAV + "?text=" + encodeURIComponent(m), "_blank");
+}
+
+vEnlazar(document);
+vMarcarOriginales();
+V.clones.forEach(function(c){ vInsertar(c.id, c.idx, c.ln) });
+vTabs();
+vFiltrar();
+vPintarExtras();
+vMedir();
+</script></body></html>
